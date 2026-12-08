@@ -469,6 +469,7 @@ def verify_combes_thomas_bounds() -> dict:
         (2, 1, 1, 25),
         (4, 1, 1, 30),
         (10, 1, 1, 40),
+        (16, 1, 1, 60),
     ):
         al = sp.Rational(num, den)
         gam = sp.Rational(g_num, g_den)

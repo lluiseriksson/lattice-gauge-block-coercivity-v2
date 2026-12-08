@@ -57,4 +57,4 @@ def test_uniform_rescaled_coercivity_and_d4_law() -> None:
 def test_combes_thomas_bounds() -> None:
     res = exact_verify.verify_combes_thomas_bounds()
     assert res["passed"] is True
-    assert len(res["rows"]) == 5
+    assert len(res["rows"]) == 6

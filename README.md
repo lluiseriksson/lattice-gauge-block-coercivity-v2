@@ -9,7 +9,7 @@
 This repository contains the complete self-contained Version 2 upgrade of AIRR.SCIENCE record `ARR-2026-627PF1B4KK9VTRYT`, including:
 
 - **Manuscript (`paper.tex`, `paper.pdf`, `references.bib`, `figures/`):** Complete proofs of the discrete periodic Weitzenböck identity, gauge-covariance intertwining $Q_L \circ D_0 = D_0^{\mathrm{coarse}} \circ \overline{Q}_L$, exact Brillouin-zone rank-1 diagonalization, $4\times$ sharper staggered-block Neumann cosine obstruction for even $N'$, dimension-/volume-/block-uniform coercivity of the coarse-unit rescaled operator $\widetilde{H}_{L,\alpha} = L^2 K_0 + \alpha L^{d-2} Q_L^* Q_L$, the exact two-sided $\Theta(L^{-2})$ law in $d=4$, and $(d,L,N',m)$-uniform Combes–Thomas exponential localization.
-- **Standalone Zero-Mathlib Lean 4.36.0 Formalization (`lean/`):** 36 audited theorems in `lean/LatticeGaugeBlockCoercivity.lean` + `lean/AuditAxioms.lean` (`-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
+- **Standalone Zero-Mathlib Lean 4.36.0 Formalization (`lean/`):** 37 audited theorems in `lean/LatticeGaugeBlockCoercivity.lean` + `lean/AuditAxioms.lean` (`-DwarningAsError=true`, `0 sorry`, `0 warnings`, `0 native_decide`, axioms strictly within `[propext, Classical.choice, Quot.sound]`).
 - **AST-Audited Zero-Float Exact Python/SymPy Verification (`src/`, `tests/`):** Strictly zero-float rational/symbolic verification (`src/ast_zero_float_audit.py`, `src/exact_verify.py`, 7 suites, `8/8 pytest -W error`).
 
 ## Quick Reproduction

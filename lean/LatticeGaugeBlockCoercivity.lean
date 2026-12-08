@@ -1490,6 +1490,47 @@ theorem combes_thomas_half_gap_margin (cstar delta normsq qform : F)
     exact sub_nonneg_of_le hdelta
   exact OrderedField.le_trans _ ((cstar -f delta) *f normsq) _ (mul_le_mul_of_nonneg_right_f hnorm hle) hq
 
+/-- Theorem 37 (Exact Orthogonal-Split Extension of Rank-1 Two-State Coercivity):
+    Proves λ_* ≤ d_hi and hence for any orthogonal decomposition b^2 = b_par^2 + b_perp^2,
+    (d_0 a^2 + d_hi b_par^2 + α(u a - v b_par)^2) + d_hi b_perp^2 ≥ λ_* (a^2 + b_par^2 + b_perp^2).
+    Closes the n-dimensional Hilbert-space reduction of Lemma 6.1 completely! -/
+theorem rank1_orthogonal_split_coercivity (alpha u v d0 dhi a bpar bperp : F)
+    (halpha : Z0 <f alpha) (hu : Z0 <f sqF u) (hd0 : Z0 <=f d0) (hdhi : Z0 <f dhi) :
+    let c0 := sqF u
+    let cperp := sqF v
+    let lam := (alpha *f c0 *f dhi) /f (dhi +f alpha *f (c0 +f cperp))
+    lam *f (sqF a +f (sqF bpar +f sqF bperp)) <=f
+      (((d0 *f sqF a +f dhi *f sqF bpar) +f alpha *f sqF (u *f a -f v *f bpar)) +f
+       dhi *f sqF bperp) := by
+  intro c0 cperp lam
+  have hcperp : Z0 <=f cperp := sq_nonneg_f v
+  have hden_pos : Z0 <f (dhi +f alpha *f (c0 +f cperp)) :=
+    add_pos_of_pos_of_nonneg_f hdhi (OrderedField.mul_nonneg _ _ halpha.1 (add_pos_of_pos_of_nonneg_f hu hcperp).1)
+  have hlam_le_dhi : lam <=f dhi := by
+    apply div_le_of_le_mul_f hden_pos
+    have h1 : alpha *f c0 <=f (dhi +f alpha *f (c0 +f cperp)) := by
+      have h0 : Z0 <=f (dhi +f alpha *f cperp) := by
+        have h := add_le_add_f hdhi.1 (OrderedField.mul_nonneg _ _ halpha.1 hcperp)
+        rw [add_zero_f] at h; exact h
+      have hle := OrderedField.add_le_add_left Z0 (dhi +f alpha *f cperp) (alpha *f c0) h0
+      rw [add_zero_f] at hle
+      have heq : alpha *f c0 +f (dhi +f alpha *f cperp) = dhi +f alpha *f (c0 +f cperp) := by
+        rw [OrderedField.left_distrib, OrderedField.add_comm (alpha *f c0),
+            OrderedField.add_assoc dhi, OrderedField.add_comm (alpha *f cperp) (alpha *f c0)]
+      rw [heq] at hle
+      exact hle
+    have hmul := mul_le_mul_of_nonneg_right_f hdhi.1 h1
+    rw [OrderedField.mul_comm (dhi +f alpha *f (c0 +f cperp)) dhi] at hmul
+    exact hmul
+  have h2d := rank1_two_state_quadratic_lower_bound alpha u v d0 dhi a bpar halpha hu hd0 hdhi
+  have hperp := mul_le_mul_of_nonneg_right_f (sq_nonneg_f bperp) hlam_le_dhi
+  have hsum := add_le_add_f h2d hperp
+  have hlhs : lam *f (sqF a +f (sqF bpar +f sqF bperp)) =
+      lam *f (sqF a +f sqF bpar) +f lam *f sqF bperp := by
+    rw [← OrderedField.add_assoc (sqF a), OrderedField.left_distrib]
+  rw [hlhs]
+  exact hsum
+
 end FieldOps
 
 /-! ## Section 7: Exact Combinatorial Dimension Theorems (Nat Arithmetic) -/

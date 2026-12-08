@@ -4,7 +4,7 @@
 - **Repository:** `https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2`
 - **Lean 4 Toolchain:** `leanprover/lean4:v4.36.0` (standalone Init-only, zero Mathlib)
 - **Compiler Flags:** `-DwarningAsError=true`
-- **Audited Lean Declarations:** 36 theorems in `lean/LatticeGaugeBlockCoercivity.lean`
+- **Audited Lean Declarations:** 37 theorems in `lean/LatticeGaugeBlockCoercivity.lean`
 - **Axiom Audit (`lean/AuditAxioms.lean`):** Strictly within `[propext, Classical.choice, Quot.sound]`; 0 `sorry`, 0 `native_decide`, 0 custom axioms, 0 warnings.
 - **Zero-Float Exact Python/SymPy Suite:**
   - `src/ast_zero_float_audit.py`: PASS (0 float literals, 0 `float()` calls, 0 float-library imports in `src/exact_verify.py` and `tests/test_lattice_gauge_coercivity.py`).

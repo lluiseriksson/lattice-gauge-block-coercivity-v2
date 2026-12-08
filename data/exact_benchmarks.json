@@ -326,6 +326,14 @@
           "delta_ub_dec": "1.05246",
           "half_gap_dec": "1.11111",
           "resolvent_prefactor_dec": "0.900000"
+        },
+        {
+          "alpha": "16",
+          "gamma_exact": "1/60",
+          "cstar_dec": "2.43171",
+          "delta_ub_dec": "1.10336",
+          "half_gap_dec": "1.21585",
+          "resolvent_prefactor_dec": "0.822467"
         }
       ],
       "passed": true

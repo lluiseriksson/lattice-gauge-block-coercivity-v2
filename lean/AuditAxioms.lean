@@ -36,3 +36,4 @@ import LatticeGaugeBlockCoercivity
 #print axioms LatticeGaugeBlockCoercivity.ker_QL_dim_formula
 #print axioms LatticeGaugeBlockCoercivity.ker_D1_inter_ker_QL_dim_pos
 #print axioms LatticeGaugeBlockCoercivity.transverse_q0_mode_count_pos
+#print axioms LatticeGaugeBlockCoercivity.rank1_orthogonal_split_coercivity
