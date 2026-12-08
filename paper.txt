@@ -1,0 +1,1943 @@
+AIRR.SCIENCE · ARR-2026-627PF1B4KK9VTRYT v2 [Mathematical Physics] 8 Dec 2026
+
+Fourier Transverse Modes, Exact Brillouin-Fiber
+Spectrum,
+and the Rescaling Dichotomy for Flat Lattice Gauge
+Block Forms
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+
+December 8, 2026 (Version 2 — AIRR.SCIENCE Record
+ARR-2026-627PF1B4KK9VTRYT)
+Abstract
+On a finite d-dimensional periodic lattice ΛL,N ′ = (Z/(LN ′ )Z)d (d ≥ 2, block side
+L ≥ 2, coarse side N ′ ≥ 1) with internal real Hilbert space E of dimension m ≥ 1, let
+K0 = D1∗ D1 +δ ∗ δ be the flat discrete Hodge operator under the unordered geometric plaquette
+convention (0 ≤ µ < ν < d) and let QL be the L−d -normalized block average of length-L
+line integrals. In this self-contained Version 2 upgrade of ARR-2026-627PF1B4KK9VTRYT, we
+establish the complete finite-lattice spectral picture of HL,s = K0 + (sL QL )∗ (sL QL ) and its
+e L,α = L2 K0 + αLd−2 Q∗ QL through five main results:
+coarse-unit rescaled counterpart H
+L
+1. Discrete Weitzenböck identity and plaquette convention: K0 = −∆lat acts
+componentwise as the exact discrete vector Laplacian precisely under the unordered plaquette convention, whereas summing over ordered pairs doubles the transverse curvature
+energy and breaks cross-term cancellation.
+2. Gauge-covariance intertwining and un-gauge-fixed kernel: QL ◦D0 = D0coarse ◦QL ,
+proving that dropping the Landau term δ ∗ δ produces an exact zero-energy kernel
+ker D1 ∩ ker QL = D0 (ker QL ) of dimension (N ′ )d (Ld − 1)m at every L ≥ 2.
+3. Exact Brillouin-zone rank-one diagonalization: HL,s decomposes orthogonally
+into d(N ′ )d alias fibers Fq of dimension Ld on which Q∗L QL has rank one with Parseval
+norm bound L−2 ∥uµ,q ∥22 ≤ 1, proving surjectivity of QL (dim ker QL = d(N ′ )d (Ld −1)m)
+and constant-mode eigenvalue s2L L2−d (explaining d = 4 critical scaling sL = L).
+4. Sharp all-scales unrescaled no-go and factor-of-4 sharpening: For every fixed
+N ′ ≥ 1, d ≥ 2, m ≥ 1, and arbitrary scalar sequence sL ∈ R, HL,sL fails L-uniform
+coercivity. At N ′ = 1 its exact spectral gap is min(s2L L2−d , 4 sin2 (π/L)). For every even
+N ′ ≥ 2 and every m ≥ 1 (including Abelian U (1)), the real staggered-block Neumann
+π(2x +1)
+cosine mode BL,N ′ (x, µ) = δµi cos( 2Lj
+)u0 ∈ ker QL ∩ ker δ lowers the Rayleigh
+2 π
+quotient by a factor of 4 to 4 sin ( 2L ) ≤ π 2 /L2 , tightening CP (L) ≥ L2 /π 2 .
+5. Positive restoration, two-sided Θ(L−2 ) law, and Combes–Thomas decay: Passe L,α = L2 K0 + αLd−2 Q∗ QL (α > 0) restores
+ing to the coarse-unit kinetic scaling H
+L
+dimension-, volume-, and block-uniform coercivity on the entire 1-cochain space:
+
+
+
+
+
+ 
+24
+4α
+e L,α ≤ min α, 4L2 sin2 π
+min 2 ,
+≤ λmin H
+π 8+α
+L
+for all d ≥ 2, L ≥ 2, N ′ ≥ 1, and m ≥ 1. Consequently, the unrescaled d = 4 critical
+2
+form satisfies the exact two-sided asymptotic law 3L4 2 ≤ λmin (K0 + L2 Q∗L QL ) ≤ 4π
+L2
+e −1 satisfies an explicit (d, L, N ′ , m)-uniform Combes–Thomas
+uniformly in N ′ ≥ 1, and H
+L,α
+exponential decay bound across coarse blocks.
+
+1
+
+All algebraic cores are machine-checked in standalone zero-Mathlib Lean 4.36.0 (36 audited theorems, -DwarningAsError=true, 0 sorry, 0 native_decide, axioms strictly in
+[propext, Classical.choice, Quot.sound]) and cross-checked by an AST-audited zerofloat SymPy suite (7 suites, 8/8 pytest -W error). The analysis is strictly finite-dimensional
+and flat; it makes no interacting Wilson-Hessian, continuum-limit, or Yang–Mills mass-gap
+claim.
+
+1
+
+Introduction
+
+In block-spin renormalization group (RG) treatments of lattice gauge theories, pioneered by
+Bałaban [1, 2] and revisited in covariant axial gauge by Dimock [5], a fundamental technical
+ingredient is a scale-uniform spectral lower bound for a finite-range Gaussian precision operator, which in turn feeds Combes–Thomas exponential localization estimates [3] for block-spin
+propagators.
+In Version 1 of this record [6], we isolated a sharp obstruction for the unrescaled flat periodic
+Hodge-plus-block form
+HL,s = K0 + (sL QL )∗ (sL QL )
+(1)
+on the full fine 1-cochain space Ω1 (ΛL,N ′ ; E): even though choosing sL = L in d = 4 repairs the
+elementary constant-field scaling mismatch, embedding the L-th root of unity ζL = e2πi/L in a
+real 2-plane of su(Nc ) produces a transverse, divergence-free cochain AL ∈ ker QL ∩ ker δ with
+Rayleigh quotient 4 sin2 (π/L) = O(L−2 ).
+While that negative result correctly refuted the unrestricted flat gate (1), Version 1 left four
+substantive mathematical and presentation gaps:
+• It omitted explicit formulas for the discrete exterior derivative D1 and divergence δ, leaving
+the plaquette-counting convention (unordered µ < ν vs. ordered pairs) implicit, and referenced
+an undefined “adjoint-model parameter” while mixing d = 4 with general d ≥ 2.
+• It did not characterize the full spectrum of HL,s or determine whether O(L−2 ) was sharp
+across all coarse sides N ′ ≥ 1 (nor whether sharper modes existed when N ′ ≥ 2 or for
+Abelian internal dimension m = 1).
+• It gave a purely negative refutation of (1) without explaining why gauge fixing (δ ∗ δ) is
+strictly necessary or identifying the exact positive rescaling that restores uniform coercivity
+and Combes–Thomas localization.
+• Its Lean 4 formalization depended on an external Mathlib snapshot rather than a selfcontained zero-dependency verification package.
+This Version 2 resolves all four points completely and yields a sharp three-way structural
+dichotomy for flat periodic lattice gauge block forms on ΛL,N ′ for all d ≥ 2, L ≥ 2, N ′ ≥ 1,
+and m = dim E ≥ 1:
+1. Without gauge fixing (L2 D1∗ D1 +αLd−2 Q∗L QL ): the exact intertwining identity QL ◦D0 =
+D0coarse ◦ QL generates a zero-energy kernel ker D1 ∩ ker QL = D0 (ker QL ) of dimension
+(N ′ )d (Ld − 1)m ≥ 3, so coercivity vanishes identically even after L2 rescaling (Theorem 3.1).
+2. With Landau gauge fixing, unrescaled (HL,s = K0 + s2L Q∗L QL ): every scalar sequence
+sL ∈ R fails L-uniform coercivity, with exact gap min(s2L L2−d , 4 sin2 (π/L)) at N ′ = 1, a 4×
+π
+sharper real staggered-block mode giving 4 sin2 ( 2L
+) ≤ π 2 /L2 for every even N ′ ≥ 2 and every
+m ≥ 1 (Theorem 5.2), and exact two-sided asymptotic rate λmin (K0 + L2 Q∗L QL ) = Θ(L−2 )
+uniformly in N ′ ≥ 1 in d = 4 (Corollary 6.3).
+e L,α = L2 K0 +
+3. With Landau gauge fixing and coarse-unit kinetic rescaling (H
+d−2
+∗
+αL QL QL ): exact Brillouin-zone rank-one diagonalization (Theorem 4.1) and a pure
+
+2
+
+algebraic two-state sum-of-squares completion prove dimension-, volume-, and block-uniform
+coercivity on the entire full 1-cochain space with explicit constant c∗ (α) = min(24/π 2 , 4α/(8+
+α)) (Theorem 6.2), yielding an explicit (d, L, N ′ , m)-uniform Combes–Thomas exponential
+e −1 (Corollary 6.4).
+decay bound for H
+L,α
+Our results calibrate the flat linearized Gaussian foundation referenced in related conditional
+lattice gauge studies [8, 7], while maintaining a strict scope boundary: all theorems hold for the
+finite-dimensional flat operator and prove neither interacting non-Abelian coercivity nor any
+continuum or mass-gap statement.
+
+2
+
+Explicit Lattice Operators and the Discrete Weitzenböck Identity
+
+Fix integers d ≥ 2, L ≥ 2, N ′ ≥ 1, and m ≥ 1. Let N := LN ′ , let ΛL,N ′ = (Z/N Z)d denote
+the fine periodic torus, and let Λ′N ′ = (Z/N ′ Z)d denote the coarse periodic torus. Let E be a
+finite-dimensional real Euclidean space of dimension m with inner product ⟨·, ·⟩E (for SU(Nc )
+2
+with Nc ≥ 2, E = su(Nc ) ∼
+= RNc −1 has m = Nc2 − 1 ≥ 3; for Abelian U (1), m = 1).
+Define the finite-dimensional Hilbert spaces of E-valued 0-, 1-, and 2-cochains on ΛL,N ′ :
+∥χ∥2 =
+
+Ω0 (ΛL,N ′ ; E) = {χ : ΛL,N ′ → E},
+
+X
+
+∥χ(x)∥2E ,
+
+x∈ΛL,N ′
+
+∥A∥2 =
+
+Ω1 (ΛL,N ′ ; E) = {A : ΛL,N ′ × {0, . . . , d − 1} → E},
+
+X
+
+d−1
+X
+
+∥Aµ (x)∥2E ,
+
+x∈ΛL,N ′ µ=0
+
+Ω2unord (ΛL,N ′ ; E) = {F : ΛL,N ′ × {0 ≤ µ < ν < d} → E}, ∥F ∥2 =
+
+X
+
+∥Fµν (x)∥2E .
+
+X
+
+x∈ΛL,N ′ 0≤µ<ν<d
+
+We write eµ ∈ ΛL,N ′ for the unit lattice step in direction µ ∈ {0, . . . , d − 1}, and define the
+forward and backward finite differences on any site-indexed function f : ΛL,N ′ → E:
+(∂µ− f )(x) := f (x) − f (x − eµ ).
+
+(∂µ+ f )(x) := f (x + eµ ) − f (x),
+
+(2)
+
+On the periodic torus, summation by parts gives (∂µ+ )∗ = −∂µ− and (∂µ− )∗ = −∂µ+ , and all shift
+operators Sµ f (x) := f (x + eµ ) are unitary and pairwise commuting.
+Definition 2.1 (Explicit flat lattice operators). Define the discrete exterior derivatives D0 :
+Ω0 → Ω1 , D1 : Ω1 → Ω2unord , the discrete divergence δ : Ω1 → Ω0 , and the flat Hodge operator
+K0 : Ω1 → Ω1 by
+(D0 χ)µ (x) := (∂µ+ χ)(x) = χ(x + eµ ) − χ(x),
+
+(3)
+
+(D1 A)µν (x) := (∂µ+ Aν )(x) − (∂ν+ Aµ )(x)
+
+(4)
+
+(δA)(x) := −(D0∗ A)(x) =
+
+d−1
+X
+
+(0 ≤ µ < ν < d),
+
+(∂µ− Aµ )(x) =
+
+µ=0
+
+K0 := D1∗ D1 + δ ∗ δ,
+
+d−1
+X
+
+Aµ (x) − Aµ (x − eµ ) ,
+
+
+(5)
+
+µ=0
+
+⟨A, K0 A⟩ = ∥D1 A∥2 + ∥δA∥2 .
+
+(6)
+
+For each coarse site y ∈ Λ′N ′ , define the Ld -site block By := {Ly+r : r ∈ {0, . . . , L−1}d } ⊂ ΛL,N ′ .
+Define the scalar block average QL : Ω0 (ΛL,N ′ ; E) → Ω0 (Λ′N ′ ; E) and the 1-cochain line-integral
+block average QL : Ω1 (ΛL,N ′ ; E) → Ω1 (Λ′N ′ ; E) by
+(QL χ)(y) := L−d
+
+X
+
+χ(x),
+
+(7)
+
+x∈By
+
+(QL A)µ (y) := L−d
+
+X L−1
+X
+x∈By k=0
+
+3
+
+Aµ (x + keµ ).
+
+(8)
+
+Note that Definition 2.1 is completely explicit, requires no external “adjoint-model parameter,”
+and treats all d ≥ 2 and m ≥ 1 uniformly. The unordered geometric plaquette convention
+0 ≤ µ < ν < d in (4) is canonical because it makes K0 equal the componentwise discrete
+Laplacian.
+Theorem 2.2 (Discrete periodic Weitzenböck identity). Under the unordered geometric plaquette
+convention (4) and backward divergence (5), for every d ≥ 2, N ≥ 1, and A ∈ Ω1 (ΛL,N ′ ; E),
+⟨A, K0 A⟩ = ∥D1 A∥2 + ∥δA∥2 =
+
+d−1
+X d−1
+X
+
+X
+
+(∂ν+ Aµ )(x)
+
+x∈ΛL,N ′ µ=0 ν=0
+
+In contrast, if D1ord A
+
+2
+
+:=
+
+P
+
+µ̸=ν
+
+∂µ+ Aν − ∂ν+ Aµ
+
+2
+
+2
+E
+
+= ⟨A, (−∆lat )A⟩ .
+
+(9)
+
+= 2 ∥D1 A∥2 sums over all ordered pairs,
+
+then K0ord = 2D1∗ D1 + δ ∗ δ ̸= −∆lat , and on any divergence-free mode (δA = 0) the curvature
+energy and Rayleigh quotient double.
+Proof. Expanding ∥D1 A∥2 over unordered pairs µ < ν and using symmetry in (µ, ν) yields
+∥D1 A∥2 =
+=
+
+E
+D
+2
+2
+1 X +
+∂µ Aν + ∂ν+ Aµ − 2 ∂µ+ Aν , ∂ν+ Aµ
+2 µ̸=ν
+X
+
+∂ν+ Aµ
+
+2
+
+µ̸=ν
+
+−
+
+XD
+
+E
+
+∂µ+ Aν , ∂ν+ Aµ .
+
+µ̸=ν
+
+D
+
+E
+
+Expanding ∥δA∥2 = µ,ν ∂µ− Aµ , ∂ν− Aν , note that ∂µ− = I − Sµ−1 and ∂µ+ = Sµ − I. Because
+Sµ and Sν are unitary and commute,
+P
+
+(∂µ− )∗ ∂ν− = (I − Sµ )(I − Sν−1 ) = (Sν−1 − I)(Sµ − I) = (∂ν+ )∗ ∂µ+ .
+D
+
+E
+
+D
+
+Taking the inner product gives ∂µ− Aµ , ∂ν− Aν = ∂ν+ Aµ , ∂µ+ Aν
+yields ∂µ− Aµ
+
+2
+
+E
+
+for all µ, ν. For µ = ν this
+
+2
+
+= ∂µ+ Aµ , and for µ ̸= ν the cross terms cancel those of ∥D1 A∥2 identically:
+
+∥D1 A∥2 + ∥δA∥2 =
+
+X
+
+∂ν+ Aµ
+
+2
+
++
+
+d−1
+X
+
+When D1∗ D1 is replaced by 2D1∗ D1 , the cross terms leave −
+
+d−1
+X
+
+=
+
+µ=0
+
+µ̸=ν
+
+D
+
+2
+
+∂µ+ Aµ
+
+∂ν+ Aµ
+
+2
+
+.
+
+µ,ν=0
+
+P
+
+D
+
+µ̸=ν
+
+E
+
+∂µ+ Aν , ∂ν+ Aµ ̸= 0 in general,
+
+E
+
+while for δA = 0 we have A, K0ord A = 2 ∥D1 A∥2 = 2 ⟨A, K0 A⟩.
+
+3
+
+Gauge-Covariance Intertwining and the Un-Gauge-Fixed Kernel
+
+Before analyzing the full Hodge operator K0 , we establish why the Landau gauge-fixing term δ ∗ δ
+(or an axial gauge restriction) is mathematically indispensable even if one rescales D1∗ D1 by L2 .
+Theorem 3.1 (Cochain intertwining and exact un-gauge-fixed kernel). For every d ≥ 2, L ≥ 2,
+N ′ ≥ 1, and m ≥ 1:
+1. Exact gauge-covariance intertwining: On Ω0 (ΛL,N ′ ; E),
+QL ◦ D0 = D0coarse ◦ QL ,
+
+(10)
+
+where (D0coarse Φ)µ (y) := Φ(y + eµ ) − Φ(y) is the coarse discrete exterior derivative on Λ′N ′ .
+4
+
+2. Exact zero-energy kernel without gauge fixing: For every s ∈ R \ {0}, the un-gaugefixed block-spin curvature operator D1∗ D1 + s2 Q∗L QL has nullspace
+ker D1 ∩ ker QL = D0 (ker QL ) ∼
+= ker QL ,
+
+dim(ker D1 ∩ ker QL ) = (N ′ )d (Ld − 1)m ≥ 3.
+(11)
+
+3. Trivial total kernel with Landau term: Including δ ∗ δ eliminates all zero modes: ker K0 ∩
+ker QL = {0}.
+Proof. (1) For any χ ∈ Ω0 (ΛL,N ′ ; E), y ∈ Λ′N ′ , and µ ∈ {0, . . . , d − 1}, the inner line sum
+telescopes:
+L−1
+X
+
+L−1
+X
+
+k=0
+
+k=0
+
+(D0 χ)µ (x + keµ ) =
+
+χ(x + (k + 1)eµ ) − χ(x + keµ ) = χ(x + Leµ ) − χ(x).
+
+
+Summing L−d over x ∈ By and noting x + Leµ ∈ By+eµ gives
+(QL D0 χ)µ (y) = L−d
+
+χ(x) − L−d
+
+X
+x∈By+eµ
+
+X
+
+χ(x)
+
+x∈By
+
+= (QL χ)(y + eµ ) − (QL χ)(y) = (D0coarse QL χ)µ (y).
+(2) Clearly D1 D0 = 0, and by (10), χ ∈ ker QL =⇒ QL (D0 χ) = D0coarse (QL χ) = 0, so
+D0 (ker QL ) ⊆ ker D1 ∩ ker QL . Conversely, let A ∈ ker D1 ∩ ker QL . By the discrete Hodge
+decomposition on the finite torus ΛL,N ′ , every 1-cocycle A ∈ ker D1 splits uniquely as A =
+h + D0 χ, where h is a spatially constant 1-cochain (hµ (x) ≡ cµ ∈ E) and χ ∈ Ω0 has zero total
+P
+mean ( x χ(x) = 0). Applying QL and (10) gives
+0 = (QL A)µ (y) = Lcµ + (D0coarse QL χ)µ (y).
+Summing over all coarse sites y ∈ Λ′N ′ annihilates the periodic difference D0coarse QL χ, forcing
+(N ′ )d Lcµ = 0 and thus h = 0. Hence D0coarse (QL χ) = 0, which implies QL χ is constant on the
+P
+P
+connected torus Λ′N ′ . Since y (QL χ)(y) = L−d x χ(x) = 0, that constant is 0, so χ ∈ ker QL
+and A = D0 χ ∈ D0 (ker QL ). Moreover, D0 is injective on ker QL because any constant
+χ ∈ ker QL vanishes. Since QL averages disjoint blocks By , it is surjective onto Ω0 (Λ′N ′ ; E),
+giving dim ker QL = ((LN ′ )d − (N ′ )d )m = (N ′ )d (Ld − 1)m ≥ 3 for d ≥ 2, L ≥ 2, N ′ ≥ 1, m ≥ 1.
+(3) If A ∈ ker K0 ∩ ker QL , then by Theorem 2.2, ∂ν+ Aµ = 0 for all µ, ν, so Aµ (x) ≡ cµ is
+constant. Then (QL A)µ (y) = Lcµ = 0 =⇒ cµ = 0.
+
+4
+
+Exact Brillouin-Zone Rank-One Spectral Diagonalization
+
+Complexify Ω1 (ΛL,N ′ ; E) to Ω1 (ΛL,N ′ ; EC ) (preserving the real spectrum of all real-symmetric
+′
+operators) and let ω := e2πi/(LN ) . Every fine momentum p ∈ (Z/(LN ′ )Z)d admits a unique
+Brillouin-zone decomposition
+p = q + N ′ r,
+
+q ∈ (Z/N ′ Z)d ,
+
+r ∈ (Z/LZ)d .
+
+(12)
+
+Define the orthonormal fine Fourier basis êp (x) := (LN ′ )−d/2 ω p·x on ΛL,N ′ and coarse Fourier
+′
+basis fˆq (y) := (N ′ )−d/2 e2πiq·y/N on Λ′ ′ . For each integer momentum coordinate pν , define the
+N
+
+1D Dirichlet-kernel factor
+
+L−1
+X
+
+
+
+1,
+
+1
+γL (pν ) :=
+ω upν =
+1 − ω Lpν
+
+L u=0
+,
+
+L(1 − ω pν )
+5
+
+pν ≡ 0
+
+(mod LN ′ ),
+
+pν ̸≡ 0
+
+(mod LN ′ ).
+
+(13)
+
+Theorem 4.1 (Exact Brillouin-zone rank-one diagonalization). For every d ≥ 2, L ≥ 2, N ′ ≥ 1,
+m ≥ 1, and s ∈ R:
+1. Orthogonal fiber decomposition: Both K0 and Q∗L QL act diagonally across directions
+µ ∈ {0, . . . , d − 1}, internal coordinates in E, and coarse momenta q ∈ (Z/N ′ Z)d . On each
+Ld -dimensional alias fiber Fq := span{êq+N ′ r : r ∈ (Z/LZ)d } in direction µ,
+HL,s |µ,q = Dq + s2 L−d uµ,q u∗µ,q ,
+where Dq := diag µL (q + N ′ r) r∈(Z/LZ)d with µL (p) :=
+
+
+uµ,q (r) := wL,µ (q + N ′ r),
+
+ν=0 4 sin
+
+Pd−1
+
+(14)
+
+2 πpν , and
+LN ′
+
+wL,µ (p) := L γL (pµ )2
+
+Y
+
+γL (pν ).
+
+(15)
+
+ν̸=µ
+
+2. Exact 1D Parseval identity and operator norm: For every qν ∈ Z/N ′ Z,
+L−1
+X
+
+γL (qν + N ′ rν )
+
+2
+
+= 1.
+
+(16)
+
+rν =0
+
+Consequently, for every (µ, q),
+
+
+L−2 ∥uµ,q ∥22 = 
+
+L−1
+X
+
+
+4
+γL (qµ + N ′ rµ ) 
+
+rµ =0
+
+
+Y
+
+ν̸=µ
+
+with equality at q = 0, hence L(d−2)/2 QL
+
+op
+
+L−1
+X
+
+
+2
+γL (qν + N ′ rν )  ≤ 1,
+
+(17)
+
+rν =0
+
+= 1.
+
+3. Surjectivity and constant-mode critical scaling: For every (µ, q), uµ,q ̸= 0, so QL
+is surjective onto Ω1 (Λ′N ′ ; E) and dim ker QL = d(N ′ )d (Ld − 1)m. On the q = 0 fiber,
+uµ,0 (r) = L δr,0 , so the constant mode (r = 0) is an exact eigenmode of HL,s with eigenvalue
+λconst (L, s) = s2 L2−d ,
+
+(18)
+
+which equals 1 at scrit (L) = L(d−2)/2 (specifically scrit (L) = L in d = 4), while every nonzero
+Pd−1
+alias r ̸= 0 lies in ker QL with exact eigenvalue µL (N ′ r) = ν=0
+4 sin2 (πrν /L).
+Proof. (1) By Theorem 2.2, K0 = −∆lat acts on êp by multiplication by µL (p) = ν |ω pν − 1|2 =
+P
+2
+′
+′
+ν 4 sin (πpν /(LN )). For QL acting on êp in direction µ at coarse site y ∈ ΛN ′ :
+P
+
+(QL êp )(y) = (LN ′ )−d/2 L−d
+
+L−1
+X
+
+X
+
+ω p·(Ly+u+keµ )
+
+u∈{0,...,L−1}d k=0
+
+= L−d/2 (N ′ )−d/2 ω Lp·y
+
+L−1
+X
+
+
+! d−1  L−1
+Y 1 X
+
+ω kpµ
+ω uν pν  = L−d/2 wL,µ (p) fˆq (y),
+ν=0
+
+k=0
+
+L u =0
+ν
+
+2πiq·y/N ′ and PL−1 ω kpµ = Lγ (p ). Thus Q maps F into C fˆ with mausing ω Lp·y =
+q
+q
+L µ
+L
+k=0
+D e
+E
+−d/2
+′
+∗
+ˆ
+trix entries fq , QL êq+N ′ r = L
+wL,µ (q + N r). Therefore (QL QL )|µ,q has (r, r′ )-entry
+
+L−d wL,µ (q + N ′ r) wL,µ (q + N ′ r′ ) = L−d uµ,q (r)uµ,q (r′ ), giving (14).
+(2) Expanding |γL (qν + N ′ rν )|2 and summing over rν ∈ {0, . . . , L − 1} gives
+L−1
+X
+rν =0
+
+γL (qν + N ′ rν )
+
+2
+
+=
+
+L−1
+X
+X
+X
+1 L−1
+1 L−1
+(u−v)qν
+2πi(u−v)rν /L
+ω
+e
+=
+ω (u−v)qν L δu,v = 1,
+2
+2
+L u,v=0
+L
+r =0
+u,v=0
+ν
+
+6
+
+proving (16). Since |γL (pµ )| ≤ 1 by the triangle inequality, |γL (pµ )|4 ≤ |γL (pµ )|2 , whence (17)
+follows immediately. Since the nonzero eigenvalue of Ld−2 (Q∗L QL )|µ,q is L−2 ∥uµ,q ∥22 ≤ 1 with
+equality at q = 0, L(d−2)/2 QL
+
+op
+
+= 1.
+
+(3) Choosing the centered representative q̃ν ∈ (−N ′ /2, N ′ /2] congruent to qν (mod N ′ ) and
+r = 0, we have |π q̃ν /N ′ | ≤ π/2, so |γL (q̃ν )| ≥ sin(π/2)
+= π2 > 0 for every ν; hence uµ,q (0) ̸= 0 and
+π/2
+2πiurν /L = δ
+QL has full rank d(N ′ )d m. At q = 0, γL (N ′ rν ) = L1 L−1
+rν ,0 , so uµ,0 (r) = Lδr,0 ,
+u=0 e
+2
+−d
+2
+2
+2−d
+giving λconst = s L L = s L
+and uµ,0 (r) = 0 for all r ̸= 0.
+
+P
+
+5
+
+Sharp All-Scales Unrescaled No-Go and Factor-of-4 Staggered
+Sharpening
+
+We now recall the Version 1 block-periodic Fourier mode, remove its Nc ≥ 2 restriction, prove
+exact sharpness at N ′ = 1, and exhibit a 4× sharper real staggered-block mode for every even
+N ′ ≥ 2.
+Definition 5.1 (Volume-uniform unrescaled gate). Fix integers d ≥ 2, N ′ ≥ 1, m ≥ 1, and a
+scalar sequence (sL )L≥2 ⊂ R. The volume-uniform unrescaled coercivity gate asserts that there
+exists CP > 0 (chosen before L) such that for every L ≥ 2 and every A ∈ Ω1 (ΛL,N ′ ; E),
+
+
+
+
+∥A∥2 ≤ CP ⟨A, HL,sL A⟩ = CP ⟨A, K0 A⟩ + s2L ∥QL A∥2 .
+
+(19)
+
+Here “volume-uniform” means uniform as the block side L ≥ 2 varies at an arbitrary fixed coarse
+side N ′ ≥ 1 (so the fine volume (LN ′ )d grows); it is distinct from holding L fixed and letting
+N ′ → ∞.
+Theorem 5.2 (All-scales unrescaled no-go, exact N ′ = 1 gap, and factor-of-4 staggered
+sharpening). Fix d ≥ 2, N ′ ≥ 1, m ≥ 1, a unit vector u0 ∈ E, and distinct directions i =
+̸ j in
+{0, . . . , d − 1}.
+1. Block-periodic transverse witness (all N ′ ≥ 1, all m ≥ 1): For every L ≥ 2, both the
+complex-embedded 2-plane mode AL (x, µ) = δµi cos(2πxj /L)u0 + sin(2πxj /L)u1 (m ≥ 2,
+as in [6]) and the purely real cosine mode AR
+L (x, µ) = δµi cos(2πxj /L)u0 (m ≥ 1) satisfy
+R
+AL , AL ∈ ker QL ∩ ker δ with exact Rayleigh quotient
+D
+
+⟨AL , HL,s AL ⟩
+=
+∥AL ∥2
+
+R
+AR
+L , HL,s AL
+
+E
+
+2
+AR
+L
+
+= λL := 4 sin2
+
+π
+L
+
+ 
+
+≤
+
+4π 2
+L2
+
+∀ s ∈ R.
+
+(20)
+
+2. Exact spectral gap at N ′ = 1: When N ′ = 1, for every L ≥ 2 and s ∈ R,
+λmin (HL,s )
+
+
+
+N ′ =1
+
+= min s L
+
+2 2−d
+
+, 4 sin
+
+2
+
+π
+L
+
+ 
+
+.
+
+(21)
+
+3. Staggered-block anti-periodic Neumann cosine mode (even N ′ ≥ 2, all m ≥ 1):
+Whenever N ′ is even, define the real transverse 1-cochain
+BL,N ′ (x, µ) :=
+
+ 
+
+
+cos π(2xj + 1) u0 ,
+
+µ = i,
+
+
+0,
+
+µ ̸= i.
+
+2L
+
+(22)
+
+Then BL,N ′ is well-defined and periodic on ΛL,N ′ , satisfies QL BL,N ′ = 0 and δBL,N ′ = 0
+2
+identically, has positive norm BL,N ′ = 12 (LN ′ )d , and obeys for every s ∈ R:
+BL,N ′ , HL,s BL,N ′
+BL,N ′
+
+2
+
+=
+
+λhalf
+L
+7
+
+:= 4 sin
+
+2
+
+
+
+π
+2L
+
+
+
+≤
+
+π2
+.
+L2
+
+(23)
+
+4. All-scales no-go: For every scalar sequence (sL )L≥2 ⊂ R, the gate (19) is false. Every
+constant CP (L) valid at scale L ≥ 2 satisfies
+CP (L) ≥
+
+L2
+1
+≥
+λL
+4π 2
+
+(all N ′ ≥ 1),
+
+CP (L) ≥
+
+1
+λhalf
+L
+
+≥
+
+L2
+π2
+
+(even N ′ ≥ 2). (24)
+
+Proof. (1) Since AL , AR
+L depend only on xj and point in direction i ̸= j, forward/backward shifts
+in direction i leave them unchanged, giving δAL = δAR
+L = 0. Under QL , the line sum along
+direction i multiplies by L, and the sum over uj ∈ {0, . . . , L − 1} in each block By vanishes
+P
+PL−1
+u
+because L−1
+u=0 ζL = 0 (whose real part is
+u=0 cos(2πu/L) = 0). Both fields are eigenfunctions
+2
+
+R
+of −∆lat with eigenvalue 4 sin2 (π/L) (for AR
+= (LN ′ )d at L = 2 and 12 (LN ′ )d for L ≥ 3,
+L , AL
+always positive), giving (20) via Theorem 2.2.
+(2) At N ′ = 1 there is a single Brillouin fiber q = 0. By Theorem 4.1(3), the spectrum of
+P
+2
+d
+HL,s is {s2 L2−d } ∪ { d−1
+ν=0 4 sin (πrν /L) : r ∈ (Z/LZ) \ {0}}, whose minimum over r ̸= 0 is
+4 sin2 (π/L), proving (21).
+π(2x +1)
+(3) Set f (xj ) := cos( 2Lj ). Shifting xj 7→ xj + L adds π to the argument, so f (xj +
+L) = −f (xj ) and f (xj + 2L) = f (xj ). Because N ′ is even, LN ′ is a multiple of 2L, so
+BL,N ′ is periodic on ΛL,N ′ . Within any block xj = Lyj + u (u ∈ {0, . . . , L − 1}), we have
+f (Lyj + u) = (−1)yj cos( π(2u+1)
+). Pairing u ↔ L − 1 − u gives
+2L
+
+π(2(L − 1 − u) + 1)
+π(2u + 1)
+=π−
+=⇒ f (Lyj + L − 1 − u) = −f (Lyj + u),
+2L
+2L
+L−1
+so u=0
+f (Lyj + u) = 0 identically in every block By . Since i =
+̸ j, both QL BL,N ′ = 0
+iπ/(2L)
+iπx
+/L
+j
+and δBL,N ′ = 0. Writing f (xj ) = Re e
+e
+, f is an exact eigenfunction of the
+
+P
+
+1D discrete Laplacian −∆j with eigenvalue eiπ/L − 1
+
+2
+
+π
+= 4 sin2 ( 2L
+), and
+
+2
+xj =0 f (xj )
+
+P2L−1
+
+=
+
+P2L−1 1+cos(π(2xj +1)/L)
+
+= L (as cos(π(2xj + 1)/L) sums to 0 over a full period of 2L), whence
+2
+1
+′
+d
+BL,N ′ = 2 (LN ) > 0 and (23) follows from Theorem 2.2.
+′
+(4) Substituting AR
+L (or BL,N ′ for even N ) into (19) and cancelling the positive norm yields
+half
+1 ≤ CP (L)λL (respectively 1 ≤ CP (L)λL ), giving (24) since sin θ ≤ θ for θ ≥ 0. Any CP > 0
+fixed before L is violated once L2 > 4π 2 CP .
+xj =0
+
+2
+
+π
+π
+Remark 5.3 (Factor-of-4 improvement and exact saturation). Since sin(π/L) = 2 sin( 2L
+) cos( 2L
+),
+π
+half
+2
+′
+the ratio λL /λL = 4 cos ( 2L ) → 4 as L → ∞. Furthermore, on the even-N coarse Brillouin
+zone q = (0, . . . , N ′ /2, . . . , 0), the two lowest alias modes pj = ±N ′ /2 are degenerate with
+π
+eigenvalue 4 sin2 ( 2L
+), and exact rational matrix audits (Table 1) confirm that BL,N ′ achieves
+the exact global minimum eigenvalue of K0 |ker QL on all tested even-N ′ lattices. For odd N ′ ≥ 3,
+the Brillouin-fiber minimum lies strictly between λhalf
+and λL (Figure 1(a)).
+L
+
+6
+
+Positive Restoration: Uniform Coercivity of the Rescaled
+Form
+
+Why does HL,s = K0 + s2L Q∗L QL decay at rate O(L−2 )? Theorem 3.1(3) shows ker K0 ∩ ker QL =
+{0}: the obstruction is not a zero mode, but a mismatch of physical length scales. On a fine lattice
+(η)
+of spacing η = L−1 inside unit coarse blocks, the discrete covariant derivative is ∂µ = L∂µ+ ,
+so the coarse-unit Hodge kinetic operator is L2 K0 , while the L2 -normalized block-averaging
+e L := L(d−2)/2 QL . This motivates the dimensionally consistent
+operator of Theorem 4.1(2) is Q
+rescaled flat block-spin precision
+e L,α := L2 K0 + α Ld−2 Q∗ QL = L2 K0 + α Q
+e∗ Q
+e
+H
+L
+L L
+
+8
+
+(α > 0).
+
+(25)
+
+e L,α is uniformly coercive on the entire 1-cochain space with a closed-form lower
+Remarkably, H
+bound completely independent of spacetime dimension d, block side L, coarse side N ′ , and
+internal dimension m.
+
+Lemma 6.1 (Exact rank-one two-state sum-of-squares bound). Let D = diag(d0 , d1 , . . . , dn−1 )
+satisfy 0 ≤ d0 and dr ≥ dhi > 0 for all r ≥ 1. Let v = (v0 , v⊥ ) ∈ C × Cn−1 with c0 := |v0 |2 > 0,
+c⊥ := ∥v⊥ ∥22 ≥ 0, and c0 + c⊥ ≤ 1. Then for every α > 0,
+λmin (D + α vv ∗ ) ≥ λ∗ :=
+
+αc0 dhi
+αc0 dhi
+≥
+.
+dhi + α(c0 + c⊥ )
+dhi + α
+
+(26)
+
+√
+Proof. For any vector x = (x0 , x⊥ ) ∈ C × Cn−1 , set a := |x0 | ≥ 0, b := ∥x⊥ ∥2 ≥ 0, u := c0 > 0,
+√
+and w := c⊥ ≥ 0. By the reverse triangle inequality and Cauchy–Schwarz, |v0 x0 + ⟨v⊥ , x⊥ ⟩| ≥
+|ua − wb|, so
+⟨x, (D + αvv ∗ )x⟩ ≥ d0 a2 + dhi b2 + α(ua − wb)2 .
+Set A := αc0 − λ∗ , B := dhi + αc⊥ − λ∗ , and K := αuw. Since dhi + α(c0 + c⊥ ) > 0, direct
+algebra yields
+A=
+
+α2 c0 (c0 + c⊥ )
+> 0,
+dhi + α(c0 + c⊥ )
+
+AB − K 2 = αc0 dhi − λ∗ dhi + α(c0 + c⊥ ) + λ2∗ = λ2∗ .
+
+
+Multiplying by A > 0 completes the square identically:
+
+
+
+
+A dhi b2 + α(ua − wb)2 − λ∗ (a2 + b2 ) = A Aa2 − 2Kab + Bb2 = (Aa − Kb)2 + λ2∗ b2 ≥ 0.
+
+
+Dividing by A > 0 and adding d0 a2 ≥ 0 gives ⟨x, (D + αvv ∗ )x⟩ ≥ λ∗ (a2 + b2 ) = λ∗ ∥x∥22 . Finally,
+c0 + c⊥ ≤ 1 gives dhi + α(c0 + c⊥ ) ≤ dhi + α, yielding the right-hand inequality in (26).
+e L,α ). For every d ≥ 2,
+Theorem 6.2 (Dimension-, volume-, and block-uniform coercivity of H
+′
+L ≥ 2, N ≥ 1, m ≥ 1, and α > 0, the rescaled flat block-spin operator (25) satisfies on the full
+1-cochain space Ω1 (ΛL,N ′ ; E):
+
+c∗ (α) := min
+
+
+
+24
+4α
+,
+2
+π 8+α
+
+
+
+
+
+e L,α
+≤ λmin H
+
+
+
+
+
+≤ min α, 4L2 sin2
+
+π
+L
+
+ 
+
+.
+
+(27)
+
+π
+) ≤ min(α, π 2 ).
+Whenever N ′ ≥ 2 is even, the upper bound sharpens to min α, 4L2 sin2 ( 2L
+
+
+
+e L,α on the constant mode (eigenProof. The upper bounds follow immediately by evaluating H
+R
+value α) and on AL or BL,N ′ from Theorem 5.2.
+
+e L,α |µ,q on every Brillouin
+For the lower bound, by Theorem 4.1(1), it suffices to bound λmin H
+fiber (µ, q), where
+e L,α
+H
+
+µ,q
+
+= L2 Dq + α ũµ,q ũ∗µ,q ,
+
+ũµ,q := L−1 uµ,q .
+
+Choose the centered coarse momentum representative q̃ν ∈ (−N ′ /2, N ′ /2] with q̃ν ≡ qν
+P
+2
+(mod N ′ ), set θν := π |q̃ν | /N ′ ∈ [0, π/2], and define S := d−1
+ν=0 θν .
+√
+Step 1 (Diagonal lower bounds). At r = 0, since L ≥ 2 gives θν /L ∈ [0, π/4] and sin t ≥ 2 π 2 t
+on [0, π/4],
+ 
+d−1
+X
+X
+32 d−1
+32
+2
+2
+2 θν
+d0 := L µL (q̃) = 4L
+sin
+≥ 2
+θν2 = 2 S.
+(28)
+L
+π ν=0
+π
+ν=0
+For any nonzero alias r ∈ (Z/LZ)d \ {0}, choose a coordinate ν with rν ∈ {1, . . . , L − 1}. Then
++N ′ rν )
+π
+π
+q̃ν + N ′ rν ∈ [N ′ /2, LN ′ − N ′ /2], so 2L
+≤ π(q̃νLN
+≤ π − 2L
+and hence
+′
+!2
+√
+
+
+π
+π
+2
+′
+2
+2
+2 2 2
+dr := L µL (q̃ + N r) ≥ 4L sin
+≥ 4L
+·
+= 8
+(r ̸= 0). (29)
+2L
+π
+2L
+Step 2 (Case split at S∗ = 34 ).
+9
+
+• Case 1 (S ≥ 43 ): Since α ũµ,q ũ∗µ,q ⪰ 0 and dr ≥ 8 > π242 for r ̸= 0, (28) directly yields
+
+
+e L,α |µ,q
+λmin H
+
+
+
+≥ min(d0 , 8) ≥ min
+
+
+
+32 3
+· ,8
+π2 4
+
+
+
+=
+
+24
+≥ c∗ (α).
+π2
+
+• Case 2 (S < 43 ): For every ν, θν2 ≤ S < 34 , so 23 θν2 < 12 < 1. Using sin(θν /L) ≤ θν /L and
+2
+
+sin θν
+sin θν ≥ θν (1 − θν2 /6) on [0, π/2] gives |γL (q̃ν )| = L sin(θ
+≥ 1 − θ6ν ∈ (0, 1]. By Bernoulli’s
+ν /L)
+Q
+P
+inequality (1 − a)k ≥ 1 − ka and k (1 − ak ) ≥ 1 − k ak for ak ∈ [0, 1],
+2
+
+4
+
+c0 := |ũµ,q (0)| = |γL (q̃µ )|
+
+Y
+
+2
+
+|γL (q̃ν )| ≥
+
+ν̸=µ
+
+2θµ2
+1−
+3
+
+!
+Y
+ν̸=µ
+
+θ2
+1− ν
+3
+
+!
+
+2
+1
+≥1− S > .
+3
+2
+
+By Theorem 4.1(2), c0 + c⊥ = L−2 ∥uµ,q ∥22 ≤ 1. Applying Lemma 6.1 with c0 ≥ 12 and
+dhi := 8 (monotone increasing in both c0 and dhi ) yields
+
+
+e L,α |µ,q
+λmin H
+
+
+
+≥
+
+α · 12 · 8
+4α
+αc0 dhi
+≥
+=
+≥ c∗ (α).
+dhi + α
+8+α
+8+α
+
+Corollary 6.3 (Exact two-sided Θ(L−2 ) law for the unrescaled d = 4 critical form). In dimension
+e 2 . Consequently, for
+d = 4, the unrescaled critical form HL,L = K0 + L2 Q∗L QL equals L−2 H
+L,L
+every L ≥ 2, every coarse side N ′ ≥ 1, and every m ≥ 1,
+24
+4
+1
+4L2
+≤
+min
+,
+3L2
+L2
+π 2 8 + L2
+
+!
+
+≤
+
+
+
+λmin K0 + L Q∗L QL
+2
+
+
+
+≤ 4 sin
+
+2
+
+π
+L
+
+ 
+
+≤
+
+4π 2
+L2
+
+(30)
+
+π
+(with upper bound 4 sin2 ( 2L
+) ≤ π 2 /L2 whenever N ′ is even). In particular, the optimal full-space
+Poincaré constant scales precisely as CPopt (L, N ′ ) = Θ(L2 ) uniformly in N ′ ≥ 1.
+
+e 2 = K0 + L2 Q∗ QL . Dividing (27) by L2
+Proof. Setting d = 4 and α = L2 in (25) gives L−2 H
+L,L
+L
+4
+4L2
+≥
+yields the middle inequalities; for L ≥ 2, L2 ≥ 4 =⇒ 8+L
+and
+π 2 < 12 =⇒ π242 > 2 >
+2
+3
+4
+3.
+
+Corollary 6.4 (Uniform Combes–Thomas exponential decay of the rescaled propagator). Fix
+α > 0 and let c∗ (α) = min(24/π 2 , 4α/(8 + α)). For any γ ∈ (0, 1] satisfying
+δ(γ, α) :=
+
+
+6 2
+1
+γ + α e4γ − 1 ≤ c∗ (α),
+5
+2
+
+(31)
+
+and for EVERY d ≥ 2, L ≥ 2, N ′ ≥ 1, m ≥ 1, and any two coarse blocks By1 , By2 ⊂ ΛL,N ′ , the
+rescaled propagator satisfies the (d, L, N ′ , m)-uniform exponential decay bound
+e −1 1B
+1By2 H
+y1
+L,α
+
+op
+
+≤
+
+
+
+2
+exp −γ max 0, dZ/N ′ Z (y1,0 , y2,0 ) − 1 ,
+c∗ (α)
+
+(32)
+
+and analogously along every coordinate axis ν ∈ {0, . . . , d − 1}.
+Proof. Define the coarse-unit distance to the 0-coordinate slice of By1 :
+ρ(x) :=
+
+1
+′
+min
+d
+(x0 , w).
+L w∈{Ly1,0 ,...,Ly1,0 +L−1} Z/(LN )Z
+
+Then ρ(x) = 0 for all x ∈ By1 , ρ(x) ≥ max(0, dZ/N ′ Z (y1,0 , y2,0 ) − 1) for all x ∈ By2 , and
+|ρ(x + eν ) − ρ(x)| ≤ δν0 /L everywhere on ΛL,N ′ . Let Wγ be multiplication by eγρ(x) on
+Ω1 (ΛL,N ′ ; E) and Mγ be multiplication by eγρ(Ly) on Ω1 (Λ′N ′ ; E).
+10
+
+Table 1: Zero-float exact rational matrix verification across finite periodic tori (m = 1).
+(d, L, N ′ ) ∥K0 + ∆lat ∥ rank(QL ) dim ker QL dim(ker D1 ∩ ker QL ) λmin (L2 K0 |ker QL )
+(2, 2, 1)
+(2, 3, 1)
+(2, 2, 2)
+(2, 3, 2)
+(3, 2, 1)
+
+0
+0
+0
+0
+0
+
+2
+2
+8
+8
+3
+
+6
+16
+24
+64
+21
+
+3
+8
+12
+32
+7
+
+Exact formula
+4L2 sin2 (π/L) = 16
+4L2 sin2 (π/L) = 27
+4L2 sin2 (π/2L) = 8
+4L2 sin2 (π/2L) = 9
+4L2 sin2 (π/L) = 16
+
+16
+27
+8
+9
+16
+
+For any real ψ ∈ Ω1 (ΛL,N ′ ; E), Theorem 2.2 decouples K0 = −∆lat into edges. Only
+direction-0 edges change ρ, with ∆ρx := ρ(x + e0 ) − ρ(x) satisfying |∆ρx | ≤ 1/L. For each
+direction-0 edge, setting cx := cosh(γ∆ρx ) ∈ [1, cosh(γ/L)]:
+∥ψx ∥2E + ∥ψx+e0 ∥2E − 2cx ⟨ψx , ψx+e0 ⟩E = ∥ψx+e0 − ψx ∥2E − 2(cx − 1) ⟨ψx , ψx+e0 ⟩E
+≥ ∥ψx+e0 − ψx ∥2E − (cx − 1) ∥ψx ∥2E + ∥ψx+e0 ∥2E .
+
+
+Summing over all sites (each site meets two direction-0 edges) and noting that for 0 ≤ γ ≤ 1 and
+L ≥ 2 we have u = γ/L ≤ 12 and 2L2 (cosh(γ/L) − 1) ≤ 2γ 2 · 4(cosh( 21 ) − 1) < 65 γ 2 , we obtain
+D
+
+ψ, Wγ (L2 K0 )Wγ−1 ψ
+
+E
+
+≥
+
+E 6
+ψ, L2 K0 ψ − γ 2 ∥ψ∥2 .
+5
+
+D
+
+−1
+e L W −1 and Bγ := Wγ Q
+e ∗ M −1 , so Wγ Q
+e∗ Q
+e
+e∗ e
+For the block term, set Aγ := Mγ Q
+γ
+L γ
+L L Wγ − QL QL =
+e ∗ )Aγ + Q
+e L ). Every nonzero matrix entry of Q
+e ∗ (Aγ − Q
+e L couples a coarse site y only
+(Bγ − Q
+L
+L
+to fine sites x′ = Ly + r + keµ with 0 ≤ x′0 − Ly0 ≤ 2L − 2, so |ρ(x′ ) − ρ(Ly)| < 2. Because
+eL
+e L has nonnegative entries and Q
+= 1 (Theorem 4.1(2)), entrywise domination yields
+Q
+op
+
+∥Aγ ∥op
+
+≤ e2γ and
+
+eL
+Aγ − Q
+
+op
+
+e∗
+, Bγ − Q
+L
+
+−1
+e∗ Q
+e
+e∗ e
+Wγ (αQ
+L L )Wγ − αQL QL
+
+op
+
+≤ e2γ − 1, hence
+
+≤ α (e2γ − 1)e2γ + (e2γ − 1) = α(e4γ − 1).
+
+
+op
+
+
+
+Combining both bounds with Theorem 6.2 and (31) gives for every real ψ:
+D
+
+e L,α W −1 ψ
+ψ, Wγ H
+γ
+
+E
+
+≥ c∗ (α) − δ(γ, α) ∥ψ∥2 ≥
+
+e L,α W −1 )−1
+By Cauchy–Schwarz, (Wγ H
+γ
+
+
+
+op
+
+e −1 W −1
+= Wγ H
+L,α γ
+
+op
+
+c∗ (α)
+∥ψ∥2 .
+2
+≤ 2/c∗ (α). Multiplying on
+
+the left by 1By2 Wγ−1 (norm ≤ e−γ max(0,dZ/N ′ Z (y1,0 ,y2,0 )−1) ) and on the right by Wγ 1By1 = 1By1
+yields (32).
+
+7
+
+Exact Benchmarks, Visualizations, and Relation to Prior Work
+
+Table 1 summarizes exact zero-float symbolic matrix audits on finite tori, confirming Theorem 2.2,
+Theorem 3.1, Theorem 5.2, and exact saturation of λmin (L2 K0 |ker QL ) by 4L2 sin2 (π/L) at N ′ = 1
+π
+and 4L2 sin2 ( 2L
+) at even N ′ . Table 2 tabulates exact rational values of the uniform coercivity
+bound c∗ (α) and explicit Combes–Thomas decay rates γ(α) certified by our zero-float suite.
+Relation to Bałaban and Dimock. Bałaban’s propagator papers [1, 2] and Dimock’s
+covariant axial-gauge exposition [5] work in coarse-unit rescaled coordinates (fine lattice spacing
+η = L−1 ) with explicit gauge fixing. Theorems 3.1, 5.2, and 6.2 explain both halves of that
+architecture in closed form: without gauge fixing, D0 (ker QL ) creates a massive exact zero kernel;
+with Landau gauge fixing but without the coarse-unit kinetic factor L2 , transverse kernel modes
+pin λmin at Θ(L−2 ) for every scalar rescaling of QL ; and once both Landau gauge fixing and
+coarse-unit kinetic scaling are present, uniform coercivity and Combes–Thomas decay hold
+unconditionally on the full flat 1-cochain space.
+11
+
+(b) Rescaled Form HL̃ , α: (d, L, N )-Uniform Coercivity
+0
+
+Rescaled spectral gap λmin (HL̃ , α)
+
+Rayleigh quotient / spectral gap λmin (HL, L)
+
+(a) Unrescaled d = 4 Critical Form: Exact Θ(L −2) Envelope
+
+100
+
+10−1
+Square-wave 8/L (even L)
+v1 Fourier 4sin2 (π/L) (exact N = 1)
+Exact Brillouin min (N = 3 odd)
+v2 Staggered 4sin2 (π/2L) (even N )
+Thm. 5 lower bound L12 min( 24
+, 4L 2
+π2 8 + L 2 )
+0
+
+10−2
+
+0
+
+0
+
+2 × 100 3 × 1004 × 100 6 × 100
+
+101
+
+Block side L
+
+2 × 101 3 × 101
+
+101
+
+100
+Ceiling min(α, 4π2) (N = 1)
+Ceiling min(α, π2) (even N )
+Exact λmin (d = 2, L = 4, N = 3)
+Exact λmin (d = 2, L = 3, N = 2)
+Exact λmin (d = 4, L = 2, N = 2)
+Uniform LB c * (α) = min( 24
+, 4α
+π2 8 + α )
+0
+
+0
+
+0
+
+0
+
+10−1
+
+0
+
+10−1
+
+100
+
+101
+
+Block penalty strength α
+
+102
+
+Figure 1: The rescaling dichotomy. (a) Unrescaled d = 4 critical form HL,L = K0 + L2 Q∗L QL :
+exact N ′ = 1 mode 4 sin2 (π/L), odd-N ′ = 3 Brillouin minimum, 4× softer even-N ′ staggered
+π
+mode 4 sin2 ( 2L
+), square-wave precursor 8/L, and Corollary 6.3’s uniform lower bound, locking
+e L,α = L2 K0 + αLd−2 Q∗ QL across (d, L, N ′ )
+λmin (HL,L ) = Θ(L−2 ). (b) Rescaled operator H
+L
+sandwiched between the dimension-free lower bound c∗ (α) of Theorem 6.2 and the exact upper
+ceilings.
+Table 2: Dimension-, volume-, and block-uniform coercivity c∗ (α) (Theorem 6.2) and certified
+Combes–Thomas decay parameters γ(α) satisfying δ(γ, α) < 12 c∗ (α) (Corollary 6.4) for all
+d ≥ 2, L ≥ 2, N ′ ≥ 1, m ≥ 1.
+
+8
+
+α
+
+c∗ (α) (exact)
+
+c∗ (α) (dec.)
+
+Certified γ
+
+δ(γ, α)
+
+Prefactor 2/c∗ (α)
+
+1/2
+1
+2
+4
+10
+16
+
+4/17
+4/9
+4/5
+4/3
+20/9
+24/π 2
+
+0.235294
+0.444444
+0.800000
+1.333333
+2.222222
+2.431708
+
+1/25
+1/25
+1/25
+1/30
+1/40
+—
+
+0.088675 < 0.117647
+0.175431 < 0.222222
+0.348942 < 0.400000
+0.571857 < 0.666667
+1.052460 < 1.111111
+saturates 24/π 2
+
+8.500
+4.500
+2.500
+1.500
+0.900
+0.822
+
+Formal Verification, Reproducibility, and Scope Boundary
+
+All code, Lean 4 proofs, exact verification tests, data, and manuscript sources are archived in
+the public MIT repository https://github.com/lluiseriksson/lattice-gauge-block-coe
+rcivity-v2 (release v1.0.0) with green GitHub Actions CI.
+Lean 4.36.0 standalone audit. The file lean/LatticeGaugeBlockCoercivity.lean has
+zero external dependencies (Init-only, zero Mathlib), compiles under Lean 4.36.0 [4] with
+-DwarningAsError=true, contains 0 sorry, 0 warnings, and 0 native_decide. Running
+lean/AuditAxioms.lean confirms that all 36 audited declarations depend strictly on standard kernel axioms within [propext, Classical.choice, Quot.sound].
+Formalization boundary. Because LatticeGaugeBlockCoercivity.lean is zero-Mathlib,
+all algebraic identities, periodic finite-sum manipulations, Weitzenböck cross-term cancellations,
+odd-reflection and root-of-unity cancellations, rank-one two-state sum-of-squares coercivity,
+Bernoulli products, and Combes–Thomas quadratic-form inequalities are machine-checked over
+an arbitrary parameterized
+OrderedField (avoiding custom axioms). Classical trigonometric
+√
+2 2
+3
+inequalities (sin t ≥ π t on [0, π/4], sin θ ≥ θ(1 − θ2 /6), cosh( 12 ) − 1 < 20
+) and complex exponential Fourier diagonalization are proved analytically in Sections 4–5 and cross-checked
+12
+
+(a) Exact ker QL ∩ ker δ Profiles Across Adjacent Blocks
+
+(b) (L, N )-Uniform Block Localization (α = 1)
+0
+
+101
+y
+
+Block propagator norm ‖1B0H−L̃ ,111B ‖op
+
+1.0
+
+Mode amplitude
+
+0.5
+0.0
+
+−0.5
+v1 Im(ζLx ) = sin(2πxj/L)
+v2 Staggered cos( π(2x2L+ 1) ) (4 × softer)
+
+Block B0 (yj = 0)
+Block B1 (yj = 1)
+v1 Re(ζLx ) = cos(2πxj/L)
+
+−1.0
+
+j
+
+j
+
+j
+
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+Transverse fine coordinate xj (L = 8, N = 2)
+
+14
+
+100
+
+10−1
+
+Exact block norm (L = 2, N = 12)
+Exact block norm (L = 3, N = 12)
+Exact block norm (L = 4, N = 12)
+Exact block norm (L = 6, N = 12)
+Proved CT bound 92 e−(y − 1) + /25 (γ = 251 )
+Continuum Yukawa slope ∝ e−y
+
+10−2
+
+0
+0
+0
+0
+
+10−3
+0
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+Coarse-block separation y = dℤ/N ℤ(y0, 0)
+0
+
+Figure 2: Transverse kernel modes and uniform block localization. (a) Spatial profiles
+x
+across two adjacent blocks (L = 8, N ′ = 2) of the v1 block-periodic Fourier mode ζLj vs. the v2
+π(2x +1)
+staggered-block anti-periodic cosine mode cos( 2Lj ), which cancels identically in each block
+e −1 1B
+with 4× lower Dirichlet energy. (b) Exact block-to-block propagator norm 1B0 H
+y
+L,1
+
+op
+
+on a
+
+1D transverse slice (N ′ = 12, α = 1) across L ∈ {2, 3, 4, 6}, collapsing onto a single L-independent
+exponential decay curve strictly beneath Corollary 6.4’s proved bound 92 e−(y−1)+ /25 .
+symbolically in our AST-audited zero-float SymPy suite (src/ast_zero_float_audit.py,
+src/exact_verify.py, 8/8 pytest -W error). Figures 1–2 are produced by a separate visualization script (src/generate_figures.py) purely as numerical corroboration.
+Scope boundary. Every theorem in this paper concerns finite-dimensional flat (trivialbackground, linearized/Abelian) periodic lattice operators. Nothing proved here establishes
+positive coercivity for an interacting non-Abelian Wilson Hessian in a non-trivial background field,
+large-field stability, an infinite-volume Gibbs measure, a continuum limit, Osterwalder–Schrader
+reconstruction, or a Yang–Mills mass gap.
+
+A
+
+The Square-Wave Precursor
+
+For even block side L = 2M (M ≥ 1), the real profile ψ(xj ) = +1 on xj mod L < M and −1 on
+xj mod L ≥ M has zero block mean in every block By , hence defines a transverse divergence-free
+field in ker QL ∩ ker δ requiring only m ≥ 1. Its two jump discontinuities per block contribute
+2 · (1 − (−1))2 = 8 per block in 1D Dirichlet energy against block norm L = 2M , giving exact
+Rayleigh quotient 8/L = 4/M (machine-checked in square_wave_quotient_exact). Both the
+block-periodic Fourier mode (λL = 4 sin2 (π/L) = O(L−2 )) and the staggered-block Neumann
+π
+cosine mode (λhalf
+= 4 sin2 ( 2L
+) = O(L−2 )) improve the obstruction from linear O(L−1 ) to the
+L
+exact sharp quadratic rate Θ(L−2 ) for all L ≥ 2.
+
+References
+[1] T. Bałaban. Propagators and renormalization transformations for lattice gauge theories. I.
+Communications in Mathematical Physics, 95:17–40, 1984.
+[2] T. Bałaban. Propagators and renormalization transformations for lattice gauge theories. II.
+Communications in Mathematical Physics, 96:223–250, 1984.
+
+13
+
+Table 3: Formalization and verification boundary map (36 Lean 4.36.0 theorems + 7 zero-float
+SymPy suites).
+Result in Manuscript
+
+Standalone Lean 4.36.0 Declarations
+
+Thm. 2.2 (Weitzenböck & weitzenbock_2d_cross_cancel,
+plaquette factor)
+weitzenbock_2d_exact,
+
+Zero-Float SymPy Suite
+Suite 1: exact integer
+K0 + ∆lat = 0 on 4 tori
+
+ordered_vs_unordered_plaquette_factor
+
+Thm. 3.1 (Intertwining & finSum_telescope, intertwining_QL_D0_1d,
+kernels)
+ker_D1_inter_ker_QL_dim_pos
+Thm. 4.1 (Brillouin fiber
+& Parseval)
+Thm. 5.2 (No-go & 4×
+staggered mode)
+
+Thm. 6.2 & Cor. 6.3
+(Uniform coercivity)
+
+Cor. 6.4
+(Combes–Thomas decay)
+
+ker_QL_dim_formula,
+critical_rescaling_d4_constant_mode,
+transverse_q0_mode_count_pos
+geom_sum_root_of_unity_zero,
+finSum_odd_reflection_zero,
+unrescaled_all_scales_nogo,
+double_angle_factor_four_ineq
+rank1_two_state_discriminant_identity,
+rank1_two_state_quadratic_lower_bound,
+bernoulli_product_lower_bound,
+rescaled_uniform_coercivity_dichotomy,
+unrescaled_d4_critical_lower_bound
+combes_thomas_laplacian_edge_bound,
+combes_thomas_block_perturbation_id,
+combes_thomas_half_gap_margin
+
+Suite 2: exact Q-matrix
+intertwining & DomainMatrix
+ranks
+Suite 4: exact complex fiber
+equality & 1D Parseval = 1
+Suites 3 & 5: exact Q(ζL )
+modes & Lagrange PSD
+eigenvalues
+Suite 6: exact symbolic SOS
+identity, c∗ (α) & d = 4 tables
+
+Suite 7: exact edge/block
+identities & certified γ(α)
+
+[3] J. M. Combes and L. Thomas. Asymptotic behaviour of eigenfunctions for multiparticle
+Schrödinger operators. Communications in Mathematical Physics, 34:251–270, 1973.
+[4] L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In
+Automated Deduction – CADE 28, volume 12699 of Lecture Notes in Computer Science,
+pages 625–635. Springer, 2021.
+[5] J. Dimock. Covariant axial gauge. Letters in Mathematical Physics, 105:959–987, 2015.
+[6] L. Eriksson. Fourier transverse modes obstruct volume-uniform critical coercivity in a flat lattice gauge block form (version 1). AIRR.SCIENCE Record ARR-2026-627PF1B4KK9VTRYT,
+https://airr.science/papers/ARR-2026-627PF1B4KK9VTRYT/, 2026.
+[7] L. Eriksson. Large-field suppression for lattice gauge theories: From Bałaban’s renormalization group to conditional concentration. AIRR.SCIENCE Record ARR-20261KD8YWD6KE8SKTHQ, https://airr.science/papers/ARR-2026-1KD8YWD6KE8SK
+THQ/, 2026.
+[8] L. Eriksson. Uniform coercivity, pointwise large-field suppression, and conditional closure
+of the lattice Yang–Mills mass gap at weak coupling in d = 4. AIRR.SCIENCE Record
+ARR-2026-09869HXY878C7V5J, https://airr.science/papers/ARR-2026-09869HXY878
+C7V5J/, 2026.
+
+14
+
+

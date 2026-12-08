@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm,left=2.65cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\inner}[2]{\left\langle #1,\, #2 \right\rangle}
+\newcommand{\Qbar}{\overline{Q}}
+\newcommand{\Htilde}{\widetilde{H}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\dist}{dist}
+
+\title{\textbf{Fourier Transverse Modes, Exact Brillouin-Fiber Spectrum,\\
+and the Rescaling Dichotomy for Flat Lattice Gauge Block Forms}}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, {\"O}stersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026 \quad (Version 2 --- AIRR.SCIENCE Record \texttt{ARR-2026-627PF1B4KK9VTRYT})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a finite $d$-dimensional periodic lattice $\Lambda_{L,N'}=(\Z/(LN')\Z)^d$ ($d\ge 2$, block side $L\ge 2$, coarse side $N'\ge 1$) with internal real Hilbert space $E$ of dimension $m\ge 1$, let $K_0=D_1^*D_1+\delta^*\delta$ be the flat discrete Hodge operator under the unordered geometric plaquette convention ($0\le\mu<\nu<d$) and let $Q_L$ be the $L^{-d}$-normalized block average of length-$L$ line integrals. In this self-contained Version~2 upgrade of \texttt{ARR-2026-627PF1B4KK9VTRYT}, we establish the complete finite-lattice spectral picture of $H_{L,s}=K_0+(s_L Q_L)^*(s_L Q_L)$ and its coarse-unit rescaled counterpart $\Htilde_{L,\alpha}=L^2 K_0+\alpha L^{d-2}Q_L^*Q_L$ through five main results:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item \textbf{Discrete Weitzenb{\"o}ck identity and plaquette convention:} $K_0=-\Delta_{\mathrm{lat}}$ acts componentwise as the exact discrete vector Laplacian precisely under the unordered plaquette convention, whereas summing over ordered pairs doubles the transverse curvature energy and breaks cross-term cancellation.
+\item \textbf{Gauge-covariance intertwining and un-gauge-fixed kernel:} $Q_L\circ D_0 = D_0^{\mathrm{coarse}}\circ \Qbar_L$, proving that dropping the Landau term $\delta^*\delta$ produces an exact zero-energy kernel $\ker D_1\cap\ker Q_L = D_0(\ker\Qbar_L)$ of dimension $(N')^d(L^d-1)m$ at every $L\ge 2$.
+\item \textbf{Exact Brillouin-zone rank-one diagonalization:} $H_{L,s}$ decomposes orthogonally into $d(N')^d$ alias fibers $\mathcal{F}_q$ of dimension $L^d$ on which $Q_L^*Q_L$ has rank one with Parseval norm bound $L^{-2}\|u_{\mu,q}\|_2^2\le 1$, proving surjectivity of $Q_L$ ($\dim\ker Q_L = d(N')^d(L^d-1)m$) and constant-mode eigenvalue $s_L^2 L^{2-d}$ (explaining $d=4$ critical scaling $s_L=L$).
+\item \textbf{Sharp all-scales unrescaled no-go and factor-of-4 sharpening:} For every fixed $N'\ge 1$, $d\ge 2$, $m\ge 1$, and arbitrary scalar sequence $s_L\in\R$, $H_{L,s_L}$ fails $L$-uniform coercivity. At $N'=1$ its exact spectral gap is $\min(s_L^2 L^{2-d},\,4\sin^2(\pi/L))$. For every even $N'\ge 2$ and every $m\ge 1$ (including Abelian $U(1)$), the real staggered-block Neumann cosine mode $B_{L,N'}(x,\mu)=\delta_{\mu i}\cos(\frac{\pi(2x_j+1)}{2L})u_0\in\ker Q_L\cap\ker\delta$ lowers the Rayleigh quotient by a factor of $4$ to $4\sin^2(\frac{\pi}{2L})\le \pi^2/L^2$, tightening $C_P(L)\ge L^2/\pi^2$.
+\item \textbf{Positive restoration, two-sided $\Theta(L^{-2})$ law, and Combes--Thomas decay:} Passing to the coarse-unit kinetic scaling $\Htilde_{L,\alpha}=L^2 K_0+\alpha L^{d-2}Q_L^*Q_L$ ($\alpha>0$) restores \emph{dimension-, volume-, and block-uniform} coercivity on the entire $1$-cochain space:
+\[
+\min\!\left(\frac{24}{\pi^2},\;\frac{4\alpha}{8+\alpha}\right) \;\le\; \lambda_{\min}\!\left(\Htilde_{L,\alpha}\right) \;\le\; \min\!\left(\alpha,\;4L^2\sin^2\!\left(\frac{\pi}{L}\right)\right)
+\]
+for all $d\ge 2$, $L\ge 2$, $N'\ge 1$, and $m\ge 1$.
+Consequently, the unrescaled $d=4$ critical form satisfies the exact two-sided asymptotic law $\frac{4}{3L^2}\le \lambda_{\min}(K_0+L^2 Q_L^*Q_L)\le \frac{4\pi^2}{L^2}$ uniformly in $N'\ge 1$, and $\Htilde_{L,\alpha}^{-1}$ satisfies an explicit $(d,L,N',m)$-uniform Combes--Thomas exponential decay bound across coarse blocks.
+\end{enumerate}
+All algebraic cores are machine-checked in standalone zero-Mathlib Lean~4.36.0 (36 audited theorems, \texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}, axioms strictly in \texttt{[propext, Classical.choice, Quot.sound]}) and cross-checked by an AST-audited zero-float SymPy suite (7 suites, 8/8 \texttt{pytest -W error}). The analysis is strictly finite-dimensional and flat; it makes no interacting Wilson-Hessian, continuum-limit, or Yang--Mills mass-gap claim.
+\end{abstract}
+
+\section{Introduction}
+
+In block-spin renormalization group (RG) treatments of lattice gauge theories, pioneered by Ba{\l}aban~\cite{Balaban1984I,Balaban1984II} and revisited in covariant axial gauge by Dimock~\cite{Dimock2015}, a fundamental technical ingredient is a scale-uniform spectral lower bound for a finite-range Gaussian precision operator, which in turn feeds Combes--Thomas exponential localization estimates~\cite{CombesThomas1973} for block-spin propagators.
+
+In Version~1 of this record~\cite{Eriksson2026v1}, we isolated a sharp obstruction for the \emph{unrescaled} flat periodic Hodge-plus-block form
+\begin{equation}\label{eq:unrescaled-form}
+H_{L,s} \;=\; K_0 + (s_L Q_L)^*(s_L Q_L)
+\end{equation}
+on the full fine $1$-cochain space $\Omega^1(\Lambda_{L,N'};E)$: even though choosing $s_L=L$ in $d=4$ repairs the elementary constant-field scaling mismatch, embedding the $L$-th root of unity $\zeta_L=e^{2\pi i/L}$ in a real $2$-plane of $\mathfrak{su}(N_c)$ produces a transverse, divergence-free cochain $A_L\in\ker Q_L\cap\ker\delta$ with Rayleigh quotient $4\sin^2(\pi/L)=O(L^{-2})$.
+
+While that negative result correctly refuted the unrestricted flat gate~\eqref{eq:unrescaled-form}, Version~1 left four substantive mathematical and presentation gaps:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item It omitted explicit formulas for the discrete exterior derivative $D_1$ and divergence $\delta$, leaving the plaquette-counting convention (unordered $\mu<\nu$ vs.\ ordered pairs) implicit, and referenced an undefined ``adjoint-model parameter'' while mixing $d=4$ with general $d\ge 2$.
+\item It did not characterize the full spectrum of $H_{L,s}$ or determine whether $O(L^{-2})$ was sharp across all coarse sides $N'\ge 1$ (nor whether sharper modes existed when $N'\ge 2$ or for Abelian internal dimension $m=1$).
+\item It gave a purely negative refutation of~\eqref{eq:unrescaled-form} without explaining why gauge fixing ($\delta^*\delta$) is strictly necessary or identifying the exact positive rescaling that restores uniform coercivity and Combes--Thomas localization.
+\item Its Lean~4 formalization depended on an external Mathlib snapshot rather than a self-contained zero-dependency verification package.
+\end{itemize}
+
+This Version~2 resolves all four points completely and yields a sharp \textbf{three-way structural dichotomy} for flat periodic lattice gauge block forms on $\Lambda_{L,N'}$ for all $d\ge 2$, $L\ge 2$, $N'\ge 1$, and $m=\dim E\ge 1$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Without gauge fixing} ($L^2 D_1^*D_1 + \alpha L^{d-2}Q_L^*Q_L$): the exact intertwining identity $Q_L\circ D_0=D_0^{\mathrm{coarse}}\circ\Qbar_L$ generates a zero-energy kernel $\ker D_1\cap\ker Q_L = D_0(\ker\Qbar_L)$ of dimension $(N')^d(L^d-1)m\ge 3$, so coercivity vanishes identically even after $L^2$ rescaling (Theorem~\ref{thm:intertwining}).
+\item \textbf{With Landau gauge fixing, unrescaled} ($H_{L,s}=K_0+s_L^2 Q_L^*Q_L$): every scalar sequence $s_L\in\R$ fails $L$-uniform coercivity, with exact gap $\min(s_L^2 L^{2-d},\,4\sin^2(\pi/L))$ at $N'=1$, a $4\times$ sharper real staggered-block mode giving $4\sin^2(\frac{\pi}{2L})\le \pi^2/L^2$ for every even $N'\ge 2$ and every $m\ge 1$ (Theorem~\ref{thm:nogo}), and exact two-sided asymptotic rate $\lambda_{\min}(K_0+L^2 Q_L^*Q_L)=\Theta(L^{-2})$ uniformly in $N'\ge 1$ in $d=4$ (Corollary~\ref{cor:d4-two-sided}).
+\item \textbf{With Landau gauge fixing and coarse-unit kinetic rescaling} ($\Htilde_{L,\alpha}=L^2 K_0+\alpha L^{d-2}Q_L^*Q_L$): exact Brillouin-zone rank-one diagonalization (Theorem~\ref{thm:brillouin}) and a pure algebraic two-state sum-of-squares completion prove \emph{dimension-, volume-, and block-uniform} coercivity on the entire full $1$-cochain space with explicit constant $c_*(\alpha)=\min(24/\pi^2,\,4\alpha/(8+\alpha))$ (Theorem~\ref{thm:rescaled-coercivity}), yielding an explicit $(d,L,N',m)$-uniform Combes--Thomas exponential decay bound for $\Htilde_{L,\alpha}^{-1}$ (Corollary~\ref{cor:combes-thomas}).
+\end{enumerate}
+
+Our results calibrate the flat linearized Gaussian foundation referenced in related conditional lattice gauge studies~\cite{Eriksson2026UniformCoercivity,Eriksson2026LargeField}, while maintaining a strict scope boundary: all theorems hold for the finite-dimensional flat operator and prove neither interacting non-Abelian coercivity nor any continuum or mass-gap statement.
+
+\section{Explicit Lattice Operators and the Discrete Weitzenb{\"o}ck Identity}
+
+Fix integers $d\ge 2$, $L\ge 2$, $N'\ge 1$, and $m\ge 1$. Let $N:=LN'$, let $\Lambda_{L,N'}=(\Z/N\Z)^d$ denote the fine periodic torus, and let $\Lambda'_{N'}=(\Z/N'\Z)^d$ denote the coarse periodic torus. Let $E$ be a finite-dimensional real Euclidean space of dimension $m$ with inner product $\inner{\cdot}{\cdot}_E$ (for $\mathrm{SU}(N_c)$ with $N_c\ge 2$, $E=\mathfrak{su}(N_c)\cong \R^{N_c^2-1}$ has $m=N_c^2-1\ge 3$; for Abelian $U(1)$, $m=1$).
+
+Define the finite-dimensional Hilbert spaces of $E$-valued $0$-, $1$-, and $2$-cochains on $\Lambda_{L,N'}$:
+\begin{align*}
+\Omega^0(\Lambda_{L,N'};E) &= \{ \chi : \Lambda_{L,N'} \to E \},
+& \norm{\chi}^2 &= \sum_{x\in\Lambda_{L,N'}} \norm{\chi(x)}_E^2,\\
+\Omega^1(\Lambda_{L,N'};E) &= \{ A : \Lambda_{L,N'}\times\{0,\dots,d-1\} \to E \},
+& \norm{A}^2 &= \sum_{x\in\Lambda_{L,N'}} \sum_{\mu=0}^{d-1} \norm{A_\mu(x)}_E^2,\\
+\Omega^2_{\mathrm{unord}}(\Lambda_{L,N'};E) &= \{ F : \Lambda_{L,N'}\times\{0\le\mu<\nu<d\} \to E \},
+& \norm{F}^2 &= \sum_{x\in\Lambda_{L,N'}} \sum_{0\le\mu<\nu<d} \norm{F_{\mu\nu}(x)}_E^2.
+\end{align*}
+We write $e_\mu\in\Lambda_{L,N'}$ for the unit lattice step in direction $\mu\in\{0,\dots,d-1\}$, and define the forward and backward finite differences on any site-indexed function $f:\Lambda_{L,N'}\to E$:
+\begin{equation}\label{eq:diffs}
+(\partial_\mu^+ f)(x) := f(x+e_\mu) - f(x), \qquad
+(\partial_\mu^- f)(x) := f(x) - f(x-e_\mu).
+\end{equation}
+On the periodic torus, summation by parts gives $(\partial_\mu^+)^* = -\partial_\mu^-$ and $(\partial_\mu^-)^* = -\partial_\mu^+$, and all shift operators $S_\mu f(x):=f(x+e_\mu)$ are unitary and pairwise commuting.
+
+\begin{definition}[Explicit flat lattice operators]\label{def:operators}
+Define the discrete exterior derivatives $D_0:\Omega^0\to\Omega^1$, $D_1:\Omega^1\to\Omega^2_{\mathrm{unord}}$, the discrete divergence $\delta:\Omega^1\to\Omega^0$, and the flat Hodge operator $K_0:\Omega^1\to\Omega^1$ by
+\begin{align}
+(D_0\chi)_\mu(x) &:= (\partial_\mu^+ \chi)(x) = \chi(x+e_\mu)-\chi(x), \label{eq:D0}\\
+(D_1 A)_{\mu\nu}(x) &:= (\partial_\mu^+ A_\nu)(x) - (\partial_\nu^+ A_\mu)(x) \qquad (0\le\mu<\nu<d), \label{eq:D1}\\
+(\delta A)(x) &:= -(D_0^* A)(x) = \sum_{\mu=0}^{d-1} (\partial_\mu^- A_\mu)(x) = \sum_{\mu=0}^{d-1}\bigl(A_\mu(x)-A_\mu(x-e_\mu)\bigr), \label{eq:delta}\\
+K_0 &:= D_1^* D_1 + \delta^* \delta, \qquad \inner{A}{K_0 A} = \norm{D_1 A}^2 + \norm{\delta A}^2. \label{eq:K0}
+\end{align}
+For each coarse site $y\in\Lambda'_{N'}$, define the $L^d$-site block $B_y:=\{Ly+r : r\in\{0,\dots,L-1\}^d\}\subset\Lambda_{L,N'}$. Define the scalar block average $\Qbar_L:\Omega^0(\Lambda_{L,N'};E)\to\Omega^0(\Lambda'_{N'};E)$ and the $1$-cochain line-integral block average $Q_L:\Omega^1(\Lambda_{L,N'};E)\to\Omega^1(\Lambda'_{N'};E)$ by
+\begin{align}
+(\Qbar_L \chi)(y) &:= L^{-d} \sum_{x\in B_y} \chi(x), \label{eq:Qbar}\\
+(Q_L A)_\mu(y) &:= L^{-d} \sum_{x\in B_y} \sum_{k=0}^{L-1} A_\mu(x+ke_\mu). \label{eq:QL}
+\end{align}
+\end{definition}
+
+Note that Definition~\ref{def:operators} is completely explicit, requires no external ``adjoint-model parameter,'' and treats all $d\ge 2$ and $m\ge 1$ uniformly. The unordered geometric plaquette convention $0\le\mu<\nu<d$ in~\eqref{eq:D1} is canonical because it makes $K_0$ equal the componentwise discrete Laplacian.
+
+\begin{theorem}[Discrete periodic Weitzenb{\"o}ck identity]\label{thm:weitzenbock}
+Under the unordered geometric plaquette convention~\eqref{eq:D1} and backward divergence~\eqref{eq:delta}, for every $d\ge 2$, $N\ge 1$, and $A\in\Omega^1(\Lambda_{L,N'};E)$,
+\begin{equation}\label{eq:weitzenbock}
+\inner{A}{K_0 A} \;=\; \norm{D_1 A}^2 + \norm{\delta A}^2
+\;=\; \sum_{x\in\Lambda_{L,N'}} \sum_{\mu=0}^{d-1} \sum_{\nu=0}^{d-1} \norm{(\partial_\nu^+ A_\mu)(x)}_E^2
+\;=\; \inner{A}{(-\Delta_{\mathrm{lat}})A}.
+\end{equation}
+In contrast, if $\norm{D_1^{\mathrm{ord}}A}^2 := \sum_{\mu\neq\nu}\norm{\partial_\mu^+ A_\nu-\partial_\nu^+ A_\mu}^2 = 2\norm{D_1 A}^2$ sums over all ordered pairs, then $K_0^{\mathrm{ord}}=2 D_1^*D_1+\delta^*\delta \neq -\Delta_{\mathrm{lat}}$, and on any divergence-free mode ($\delta A=0$) the curvature energy and Rayleigh quotient double.
+\end{theorem}
+
+\begin{proof}
+Expanding $\norm{D_1 A}^2$ over unordered pairs $\mu<\nu$ and using symmetry in $(\mu,\nu)$ yields
+\begin{align*}
+\norm{D_1 A}^2
+&= \frac{1}{2}\sum_{\mu\neq\nu}\Bigl(\norm{\partial_\mu^+ A_\nu}^2+\norm{\partial_\nu^+ A_\mu}^2 - 2\inner{\partial_\mu^+ A_\nu}{\partial_\nu^+ A_\mu}\Bigr)\\
+&= \sum_{\mu\neq\nu}\norm{\partial_\nu^+ A_\mu}^2 - \sum_{\mu\neq\nu}\inner{\partial_\mu^+ A_\nu}{\partial_\nu^+ A_\mu}.
+\end{align*}
+Expanding $\norm{\delta A}^2 = \sum_{\mu,\nu}\inner{\partial_\mu^- A_\mu}{\partial_\nu^- A_\nu}$, note that $\partial_\mu^- = I-S_\mu^{-1}$ and $\partial_\mu^+ = S_\mu - I$. Because $S_\mu$ and $S_\nu$ are unitary and commute,
+\[
+(\partial_\mu^-)^*\partial_\nu^- = (I-S_\mu)(I-S_\nu^{-1}) = (S_\nu^{-1}-I)(S_\mu-I) = (\partial_\nu^+)^*\partial_\mu^+.
+\]
+Taking the inner product gives $\inner{\partial_\mu^- A_\mu}{\partial_\nu^- A_\nu} = \inner{\partial_\nu^+ A_\mu}{\partial_\mu^+ A_\nu}$ for all $\mu,\nu$. For $\mu=\nu$ this yields $\norm{\partial_\mu^- A_\mu}^2 = \norm{\partial_\mu^+ A_\mu}^2$, and for $\mu\neq\nu$ the cross terms cancel those of $\norm{D_1 A}^2$ identically:
+\[
+\norm{D_1 A}^2 + \norm{\delta A}^2 = \sum_{\mu\neq\nu}\norm{\partial_\nu^+ A_\mu}^2 + \sum_{\mu=0}^{d-1}\norm{\partial_\mu^+ A_\mu}^2 = \sum_{\mu,\nu=0}^{d-1}\norm{\partial_\nu^+ A_\mu}^2.
+\]
+When $D_1^*D_1$ is replaced by $2D_1^*D_1$, the cross terms leave $-\sum_{\mu\neq\nu}\inner{\partial_\mu^+ A_\nu}{\partial_\nu^+ A_\mu}\neq 0$ in general, while for $\delta A=0$ we have $\inner{A}{K_0^{\mathrm{ord}}A}=2\norm{D_1 A}^2=2\inner{A}{K_0 A}$.
+\end{proof}
+
+\section{Gauge-Covariance Intertwining and the Un-Gauge-Fixed Kernel}
+
+Before analyzing the full Hodge operator $K_0$, we establish why the Landau gauge-fixing term $\delta^*\delta$ (or an axial gauge restriction) is mathematically indispensable even if one rescales $D_1^*D_1$ by $L^2$.
+
+\begin{theorem}[Cochain intertwining and exact un-gauge-fixed kernel]\label{thm:intertwining}
+For every $d\ge 2$, $L\ge 2$, $N'\ge 1$, and $m\ge 1$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Exact gauge-covariance intertwining:} On $\Omega^0(\Lambda_{L,N'};E)$,
+\begin{equation}\label{eq:intertwining}
+Q_L \circ D_0 \;=\; D_0^{\mathrm{coarse}} \circ \Qbar_L,
+\end{equation}
+where $(D_0^{\mathrm{coarse}}\Phi)_\mu(y) := \Phi(y+e_\mu)-\Phi(y)$ is the coarse discrete exterior derivative on $\Lambda'_{N'}$.
+\item \textbf{Exact zero-energy kernel without gauge fixing:} For every $s\in\R\setminus\{0\}$, the un-gauge-fixed block-spin curvature operator $D_1^*D_1 + s^2 Q_L^*Q_L$ has nullspace
+\begin{equation}\label{eq:nogf-kernel}
+\ker D_1 \cap \ker Q_L = D_0(\ker\Qbar_L) \cong \ker\Qbar_L,
+\qquad
+\dim(\ker D_1\cap\ker Q_L) = (N')^d (L^d - 1) m \ge 3.
+\end{equation}
+\item \textbf{Trivial total kernel with Landau term:} Including $\delta^*\delta$ eliminates all zero modes: $\ker K_0\cap\ker Q_L = \{0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any $\chi\in\Omega^0(\Lambda_{L,N'};E)$, $y\in\Lambda'_{N'}$, and $\mu\in\{0,\dots,d-1\}$, the inner line sum telescopes:
+\[
+\sum_{k=0}^{L-1} (D_0\chi)_\mu(x+ke_\mu)
+= \sum_{k=0}^{L-1}\bigl(\chi(x+(k+1)e_\mu)-\chi(x+ke_\mu)\bigr)
+= \chi(x+Le_\mu)-\chi(x).
+\]
+Summing $L^{-d}$ over $x\in B_y$ and noting $x+Le_\mu\in B_{y+e_\mu}$ gives
+\begin{align*}
+(Q_L D_0\chi)_\mu(y)
+&= L^{-d}\sum_{x\in B_{y+e_\mu}}\chi(x) - L^{-d}\sum_{x\in B_y}\chi(x)\\
+&= (\Qbar_L\chi)(y+e_\mu)-(\Qbar_L\chi)(y) = (D_0^{\mathrm{coarse}}\Qbar_L\chi)_\mu(y).
+\end{align*}
+(2) Clearly $D_1 D_0 = 0$, and by~\eqref{eq:intertwining}, $\chi\in\ker\Qbar_L \implies Q_L(D_0\chi)=D_0^{\mathrm{coarse}}(\Qbar_L\chi)=0$, so $D_0(\ker\Qbar_L)\subseteq\ker D_1\cap\ker Q_L$. Conversely, let $A\in\ker D_1\cap\ker Q_L$. By the discrete Hodge decomposition on the finite torus $\Lambda_{L,N'}$, every $1$-cocycle $A\in\ker D_1$ splits uniquely as $A = h + D_0\chi$, where $h$ is a spatially constant $1$-cochain ($h_\mu(x)\equiv c_\mu\in E$) and $\chi\in\Omega^0$ has zero total mean ($\sum_x\chi(x)=0$). Applying $Q_L$ and~\eqref{eq:intertwining} gives
+\[
+0 = (Q_L A)_\mu(y) = L c_\mu + (D_0^{\mathrm{coarse}}\Qbar_L\chi)_\mu(y).
+\]
+Summing over all coarse sites $y\in\Lambda'_{N'}$ annihilates the periodic difference $D_0^{\mathrm{coarse}}\Qbar_L\chi$, forcing $(N')^d L c_\mu = 0$ and thus $h=0$. Hence $D_0^{\mathrm{coarse}}(\Qbar_L\chi)=0$, which implies $\Qbar_L\chi$ is constant on the connected torus $\Lambda'_{N'}$. Since $\sum_y(\Qbar_L\chi)(y) = L^{-d}\sum_x\chi(x)=0$, that constant is $0$, so $\chi\in\ker\Qbar_L$ and $A=D_0\chi\in D_0(\ker\Qbar_L)$. Moreover, $D_0$ is injective on $\ker\Qbar_L$ because any constant $\chi\in\ker\Qbar_L$ vanishes. Since $\Qbar_L$ averages disjoint blocks $B_y$, it is surjective onto $\Omega^0(\Lambda'_{N'};E)$, giving $\dim\ker\Qbar_L = ((LN')^d-(N')^d)m=(N')^d(L^d-1)m\ge 3$ for $d\ge 2,L\ge 2,N'\ge 1,m\ge 1$.
+
+(3) If $A\in\ker K_0\cap\ker Q_L$, then by Theorem~\ref{thm:weitzenbock}, $\partial_\nu^+ A_\mu = 0$ for all $\mu,\nu$, so $A_\mu(x)\equiv c_\mu$ is constant. Then $(Q_L A)_\mu(y) = L c_\mu = 0 \implies c_\mu = 0$.
+\end{proof}
+
+\section{Exact Brillouin-Zone Rank-One Spectral Diagonalization}
+
+Complexify $\Omega^1(\Lambda_{L,N'};E)$ to $\Omega^1(\Lambda_{L,N'};E_\C)$ (preserving the real spectrum of all real-symmetric operators) and let $\omega := e^{2\pi i/(LN')}$. Every fine momentum $p\in(\Z/(LN')\Z)^d$ admits a unique Brillouin-zone decomposition
+\begin{equation}\label{eq:brillouin-decomp}
+p \;=\; q + N' r, \qquad q\in(\Z/N'\Z)^d,\quad r\in(\Z/L\Z)^d.
+\end{equation}
+Define the orthonormal fine Fourier basis $\hat{e}_p(x) := (LN')^{-d/2}\omega^{p\cdot x}$ on $\Lambda_{L,N'}$ and coarse Fourier basis $\hat{f}_q(y) := (N')^{-d/2} e^{2\pi i q\cdot y/N'}$ on $\Lambda'_{N'}$. For each integer momentum coordinate $p_\nu$, define the $1$D Dirichlet-kernel factor
+\begin{equation}\label{eq:gammaL}
+\gamma_L(p_\nu) \;:=\; \frac{1}{L}\sum_{u=0}^{L-1}\omega^{u p_\nu}
+\;=\; \begin{cases}
+1, & p_\nu\equiv 0\pmod{LN'},\\
+\dfrac{1-\omega^{L p_\nu}}{L(1-\omega^{p_\nu})}, & p_\nu\not\equiv 0\pmod{LN'}.
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Exact Brillouin-zone rank-one diagonalization]\label{thm:brillouin}
+For every $d\ge 2$, $L\ge 2$, $N'\ge 1$, $m\ge 1$, and $s\in\R$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Orthogonal fiber decomposition:} Both $K_0$ and $Q_L^*Q_L$ act diagonally across directions $\mu\in\{0,\dots,d-1\}$, internal coordinates in $E$, and coarse momenta $q\in(\Z/N'\Z)^d$. On each $L^d$-dimensional alias fiber $\mathcal{F}_q := \mathrm{span}\{\hat{e}_{q+N'r} : r\in(\Z/L\Z)^d\}$ in direction $\mu$,
+\begin{equation}\label{eq:fiber-H}
+\left.H_{L,s}\right|_{\mu,q} \;=\; D_q + s^2 L^{-d}\, u_{\mu,q} u_{\mu,q}^*,
+\end{equation}
+where $D_q := \mathrm{diag}\bigl(\mu_L(q+N'r)\bigr)_{r\in(\Z/L\Z)^d}$ with $\mu_L(p):=\sum_{\nu=0}^{d-1}4\sin^2\!\left(\frac{\pi p_\nu}{LN'}\right)$, and
+\begin{equation}\label{eq:u-vec}
+u_{\mu,q}(r) \;:=\; \overline{w_{L,\mu}(q+N'r)}, \qquad
+w_{L,\mu}(p) \;:=\; L\,\gamma_L(p_\mu)^2 \prod_{\nu\neq\mu}\gamma_L(p_\nu).
+\end{equation}
+\item \textbf{Exact 1D Parseval identity and operator norm:} For every $q_\nu\in\Z/N'\Z$,
+\begin{equation}\label{eq:parseval-1d}
+\sum_{r_\nu=0}^{L-1} \abs{\gamma_L(q_\nu+N'r_\nu)}^2 \;=\; 1.
+\end{equation}
+Consequently, for every $(\mu,q)$,
+\begin{equation}\label{eq:vnorm-bound}
+L^{-2}\norm{u_{\mu,q}}_2^2
+\;=\; \left(\sum_{r_\mu=0}^{L-1}\abs{\gamma_L(q_\mu+N'r_\mu)}^4\right) \prod_{\nu\neq\mu}\left(\sum_{r_\nu=0}^{L-1}\abs{\gamma_L(q_\nu+N'r_\nu)}^2\right)
+\;\le\; 1,
+\end{equation}
+with equality at $q=0$, hence $\norm{L^{(d-2)/2}Q_L}_{\op} = 1$.
+\item \textbf{Surjectivity and constant-mode critical scaling:} For every $(\mu,q)$, $u_{\mu,q}\neq 0$, so $Q_L$ is surjective onto $\Omega^1(\Lambda'_{N'};E)$ and $\dim\ker Q_L = d(N')^d(L^d-1)m$. On the $q=0$ fiber, $u_{\mu,0}(r)=L\,\delta_{r,0}$, so the constant mode ($r=0$) is an exact eigenmode of $H_{L,s}$ with eigenvalue
+\begin{equation}\label{eq:const-eig}
+\lambda_{\mathrm{const}}(L,s) \;=\; s^2 L^{2-d},
+\end{equation}
+which equals $1$ at $s_{\mathrm{crit}}(L)=L^{(d-2)/2}$ (specifically $s_{\mathrm{crit}}(L)=L$ in $d=4$), while every nonzero alias $r\neq 0$ lies in $\ker Q_L$ with exact eigenvalue $\mu_L(N'r)=\sum_{\nu=0}^{d-1}4\sin^2(\pi r_\nu/L)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Theorem~\ref{thm:weitzenbock}, $K_0=-\Delta_{\mathrm{lat}}$ acts on $\hat{e}_p$ by multiplication by $\mu_L(p)=\sum_\nu \abs{\omega^{p_\nu}-1}^2=\sum_\nu 4\sin^2(\pi p_\nu/(LN'))$. For $Q_L$ acting on $\hat{e}_p$ in direction $\mu$ at coarse site $y\in\Lambda'_{N'}$:
+\begin{align*}
+(Q_L \hat{e}_p)(y)
+&= (LN')^{-d/2} L^{-d} \sum_{u\in\{0,\dots,L-1\}^d}\sum_{k=0}^{L-1} \omega^{p\cdot(Ly+u+ke_\mu)}\\
+&= L^{-d/2}\,(N')^{-d/2} \omega^{Lp\cdot y} \left(\sum_{k=0}^{L-1}\omega^{k p_\mu}\right) \prod_{\nu=0}^{d-1}\left(\frac{1}{L}\sum_{u_\nu=0}^{L-1}\omega^{u_\nu p_\nu}\right)
+= L^{-d/2} w_{L,\mu}(p)\, \hat{f}_q(y),
+\end{align*}
+using $\omega^{L p\cdot y}=e^{2\pi i q\cdot y/N'}$ and $\sum_{k=0}^{L-1}\omega^{k p_\mu}=L\gamma_L(p_\mu)$. Thus $Q_L$ maps $\mathcal{F}_q$ into $\C\,\hat{f}_q$ with matrix entries $\inner{\hat{f}_q}{Q_L\hat{e}_{q+N'r}} = L^{-d/2} w_{L,\mu}(q+N'r)$. Therefore $(Q_L^*Q_L)|_{\mu,q}$ has $(r,r')$-entry $L^{-d}\overline{w_{L,\mu}(q+N'r)}\,w_{L,\mu}(q+N'r') = L^{-d} u_{\mu,q}(r)\overline{u_{\mu,q}(r')}$, giving~\eqref{eq:fiber-H}.
+
+(2) Expanding $\abs{\gamma_L(q_\nu+N'r_\nu)}^2$ and summing over $r_\nu\in\{0,\dots,L-1\}$ gives
+\[
+\sum_{r_\nu=0}^{L-1}\abs{\gamma_L(q_\nu+N'r_\nu)}^2
+= \frac{1}{L^2}\sum_{u,v=0}^{L-1}\omega^{(u-v)q_\nu}\sum_{r_\nu=0}^{L-1} e^{2\pi i(u-v)r_\nu/L}
+= \frac{1}{L^2}\sum_{u,v=0}^{L-1}\omega^{(u-v)q_\nu}\,L\,\delta_{u,v} = 1,
+\]
+proving~\eqref{eq:parseval-1d}. Since $\abs{\gamma_L(p_\mu)}\le 1$ by the triangle inequality, $\abs{\gamma_L(p_\mu)}^4\le\abs{\gamma_L(p_\mu)}^2$, whence~\eqref{eq:vnorm-bound} follows immediately. Since the nonzero eigenvalue of $L^{d-2}(Q_L^*Q_L)|_{\mu,q}$ is $L^{-2}\norm{u_{\mu,q}}_2^2\le 1$ with equality at $q=0$, $\norm{L^{(d-2)/2}Q_L}_{\op}=1$.
+
+(3) Choosing the centered representative $\tilde{q}_\nu\in(-N'/2,N'/2]$ congruent to $q_\nu\pmod{N'}$ and $r=0$, we have $\abs{\pi\tilde{q}_\nu/N'}\le \pi/2$, so $\abs{\gamma_L(\tilde{q}_\nu)}\ge \frac{\sin(\pi/2)}{\pi/2} = \frac{2}{\pi} > 0$ for every $\nu$; hence $u_{\mu,q}(0)\neq 0$ and $Q_L$ has full rank $d(N')^d m$. At $q=0$, $\gamma_L(N'r_\nu)=\frac{1}{L}\sum_{u=0}^{L-1}e^{2\pi i u r_\nu/L}=\delta_{r_\nu,0}$, so $u_{\mu,0}(r)=L\delta_{r,0}$, giving $\lambda_{\mathrm{const}}=s^2 L^{-d}L^2=s^2 L^{2-d}$ and $u_{\mu,0}(r)=0$ for all $r\neq 0$.
+\end{proof}
+
+\section{Sharp All-Scales Unrescaled No-Go and Factor-of-4 Staggered Sharpening}
+
+We now recall the Version~1 block-periodic Fourier mode, remove its $N_c\ge 2$ restriction, prove exact sharpness at $N'=1$, and exhibit a $4\times$ sharper real staggered-block mode for every even $N'\ge 2$.
+
+\begin{definition}[Volume-uniform unrescaled gate]\label{def:gate}
+Fix integers $d\ge 2$, $N'\ge 1$, $m\ge 1$, and a scalar sequence $(s_L)_{L\ge 2}\subset\R$. The \emph{volume-uniform unrescaled coercivity gate} asserts that there exists $C_P>0$ (chosen before $L$) such that for every $L\ge 2$ and every $A\in\Omega^1(\Lambda_{L,N'};E)$,
+\begin{equation}\label{eq:gate}
+\norm{A}^2 \;\le\; C_P \inner{A}{H_{L,s_L} A} \;=\; C_P\Bigl(\inner{A}{K_0 A} + s_L^2\norm{Q_L A}^2\Bigr).
+\end{equation}
+Here ``volume-uniform'' means uniform as the block side $L\ge 2$ varies at an arbitrary fixed coarse side $N'\ge 1$ (so the fine volume $(LN')^d$ grows); it is distinct from holding $L$ fixed and letting $N'\to\infty$.
+\end{definition}
+
+\begin{theorem}[All-scales unrescaled no-go, exact $N'=1$ gap, and factor-of-4 staggered sharpening]\label{thm:nogo}
+Fix $d\ge 2$, $N'\ge 1$, $m\ge 1$, a unit vector $u_0\in E$, and distinct directions $i\neq j$ in $\{0,\dots,d-1\}$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Block-periodic transverse witness (all $N'\ge 1$, all $m\ge 1$):} For every $L\ge 2$, both the complex-embedded $2$-plane mode $A_L(x,\mu)=\delta_{\mu i}\bigl(\cos(2\pi x_j/L)u_0+\sin(2\pi x_j/L)u_1\bigr)$ ($m\ge 2$, as in~\cite{Eriksson2026v1}) and the purely real cosine mode $A_L^{\R}(x,\mu)=\delta_{\mu i}\cos(2\pi x_j/L)u_0$ ($m\ge 1$) satisfy $A_L,A_L^{\R}\in\ker Q_L\cap\ker\delta$ with exact Rayleigh quotient
+\begin{equation}\label{eq:rayleigh-v1}
+\frac{\inner{A_L}{H_{L,s} A_L}}{\norm{A_L}^2}
+\;=\; \frac{\inner{A_L^{\R}}{H_{L,s} A_L^{\R}}}{\norm{A_L^{\R}}^2}
+\;=\; \lambda_L \;:=\; 4\sin^2\!\left(\frac{\pi}{L}\right) \;\le\; \frac{4\pi^2}{L^2}
+\qquad \forall\, s\in\R.
+\end{equation}
+\item \textbf{Exact spectral gap at $N'=1$:} When $N'=1$, for every $L\ge 2$ and $s\in\R$,
+\begin{equation}\label{eq:exact-Np1}
+\lambda_{\min}(H_{L,s})\Big|_{N'=1} \;=\; \min\!\left(s^2 L^{2-d},\; 4\sin^2\!\left(\frac{\pi}{L}\right)\right).
+\end{equation}
+\item \textbf{Staggered-block anti-periodic Neumann cosine mode (even $N'\ge 2$, all $m\ge 1$):} Whenever $N'$ is even, define the real transverse $1$-cochain
+\begin{equation}\label{eq:staggered-mode}
+B_{L,N'}(x,\mu) \;:=\; \begin{cases}
+\cos\!\left(\dfrac{\pi(2x_j+1)}{2L}\right) u_0, & \mu=i,\\[6pt]
+0, & \mu\neq i.
+\end{cases}
+\end{equation}
+Then $B_{L,N'}$ is well-defined and periodic on $\Lambda_{L,N'}$, satisfies $Q_L B_{L,N'}=0$ and $\delta B_{L,N'}=0$ identically, has positive norm $\norm{B_{L,N'}}^2=\frac{1}{2}(LN')^d$, and obeys for every $s\in\R$:
+\begin{equation}\label{eq:rayleigh-v2}
+\frac{\inner{B_{L,N'}}{H_{L,s} B_{L,N'}}}{\norm{B_{L,N'}}^2}
+\;=\; \lambda_L^{\mathrm{half}} \;:=\; 4\sin^2\!\left(\frac{\pi}{2L}\right) \;\le\; \frac{\pi^2}{L^2}.
+\end{equation}
+\item \textbf{All-scales no-go:} For every scalar sequence $(s_L)_{L\ge 2}\subset\R$, the gate~\eqref{eq:gate} is false. Every constant $C_P(L)$ valid at scale $L\ge 2$ satisfies
+\begin{equation}\label{eq:CP-bounds}
+C_P(L) \;\ge\; \frac{1}{\lambda_L} \;\ge\; \frac{L^2}{4\pi^2} \quad (\text{all } N'\ge 1),
+\qquad
+C_P(L) \;\ge\; \frac{1}{\lambda_L^{\mathrm{half}}} \;\ge\; \frac{L^2}{\pi^2} \quad (\text{even } N'\ge 2).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $A_L, A_L^{\R}$ depend only on $x_j$ and point in direction $i\neq j$, forward/backward shifts in direction $i$ leave them unchanged, giving $\delta A_L=\delta A_L^{\R}=0$. Under $Q_L$, the line sum along direction $i$ multiplies by $L$, and the sum over $u_j\in\{0,\dots,L-1\}$ in each block $B_y$ vanishes because $\sum_{u=0}^{L-1}\zeta_L^u = 0$ (whose real part is $\sum_{u=0}^{L-1}\cos(2\pi u/L)=0$). Both fields are eigenfunctions of $-\Delta_{\mathrm{lat}}$ with eigenvalue $4\sin^2(\pi/L)$ (for $A_L^{\R}$, $\norm{A_L^{\R}}^2 = (LN')^d$ at $L=2$ and $\frac{1}{2}(LN')^d$ for $L\ge 3$, always positive), giving~\eqref{eq:rayleigh-v1} via Theorem~\ref{thm:weitzenbock}.
+
+(2) At $N'=1$ there is a single Brillouin fiber $q=0$. By Theorem~\ref{thm:brillouin}(3), the spectrum of $H_{L,s}$ is $\{s^2 L^{2-d}\}\cup\{\sum_{\nu=0}^{d-1}4\sin^2(\pi r_\nu/L) : r\in(\Z/L\Z)^d\setminus\{0\}\}$, whose minimum over $r\neq 0$ is $4\sin^2(\pi/L)$, proving~\eqref{eq:exact-Np1}.
+
+(3) Set $f(x_j):=\cos(\frac{\pi(2x_j+1)}{2L})$. Shifting $x_j\mapsto x_j+L$ adds $\pi$ to the argument, so $f(x_j+L)=-f(x_j)$ and $f(x_j+2L)=f(x_j)$. Because $N'$ is even, $LN'$ is a multiple of $2L$, so $B_{L,N'}$ is periodic on $\Lambda_{L,N'}$. Within any block $x_j=Ly_j+u$ ($u\in\{0,\dots,L-1\}$), we have $f(Ly_j+u)=(-1)^{y_j}\cos(\frac{\pi(2u+1)}{2L})$. Pairing $u\leftrightarrow L-1-u$ gives
+\[
+\frac{\pi(2(L-1-u)+1)}{2L} = \pi - \frac{\pi(2u+1)}{2L} \implies f(Ly_j+L-1-u) = -f(Ly_j+u),
+\]
+so $\sum_{u=0}^{L-1} f(Ly_j+u)=0$ identically in every block $B_y$. Since $i\neq j$, both $Q_L B_{L,N'}=0$ and $\delta B_{L,N'}=0$. Writing $f(x_j)=\mathrm{Re}\bigl(e^{i\pi/(2L)}e^{i\pi x_j/L}\bigr)$, $f$ is an exact eigenfunction of the $1$D discrete Laplacian $-\Delta_j$ with eigenvalue $\abs{e^{i\pi/L}-1}^2 = 4\sin^2(\frac{\pi}{2L})$, and $\sum_{x_j=0}^{2L-1}f(x_j)^2 = \sum_{x_j=0}^{2L-1}\frac{1+\cos(\pi(2x_j+1)/L)}{2} = L$ (as $\cos(\pi(2x_j+1)/L)$ sums to $0$ over a full period of $2L$), whence $\norm{B_{L,N'}}^2 = \frac{1}{2}(LN')^d > 0$ and~\eqref{eq:rayleigh-v2} follows from Theorem~\ref{thm:weitzenbock}.
+
+(4) Substituting $A_L^{\R}$ (or $B_{L,N'}$ for even $N'$) into~\eqref{eq:gate} and cancelling the positive norm yields $1\le C_P(L)\lambda_L$ (respectively $1\le C_P(L)\lambda_L^{\mathrm{half}}$), giving~\eqref{eq:CP-bounds} since $\sin\theta\le\theta$ for $\theta\ge 0$. Any $C_P>0$ fixed before $L$ is violated once $L^2 > 4\pi^2 C_P$.
+\end{proof}
+
+\begin{remark}[Factor-of-4 improvement and exact saturation]\label{rem:factor4}
+Since $\sin(\pi/L)=2\sin(\frac{\pi}{2L})\cos(\frac{\pi}{2L})$, the ratio $\lambda_L/\lambda_L^{\mathrm{half}}=4\cos^2(\frac{\pi}{2L})\to 4$ as $L\to\infty$. Furthermore, on the even-$N'$ coarse Brillouin zone $q=(0,\dots,N'/2,\dots,0)$, the two lowest alias modes $p_j=\pm N'/2$ are degenerate with eigenvalue $4\sin^2(\frac{\pi}{2L})$, and exact rational matrix audits (Table~\ref{tab:exact-benchmarks}) confirm that $B_{L,N'}$ achieves the \emph{exact} global minimum eigenvalue of $K_0|_{\ker Q_L}$ on all tested even-$N'$ lattices. For odd $N'\ge 3$, the Brillouin-fiber minimum lies strictly between $\lambda_L^{\mathrm{half}}$ and $\lambda_L$ (Figure~\ref{fig:dichotomy}(a)).
+\end{remark}
+
+\section{Positive Restoration: Uniform Coercivity of the Rescaled Form}
+
+Why does $H_{L,s}=K_0+s_L^2 Q_L^*Q_L$ decay at rate $O(L^{-2})$? Theorem~\ref{thm:intertwining}(3) shows $\ker K_0\cap\ker Q_L=\{0\}$: the obstruction is \emph{not} a zero mode, but a mismatch of physical length scales. On a fine lattice of spacing $\eta=L^{-1}$ inside unit coarse blocks, the discrete covariant derivative is $\partial_\mu^{(\eta)} = L\partial_\mu^+$, so the coarse-unit Hodge kinetic operator is $L^2 K_0$, while the $L^2$-normalized block-averaging operator of Theorem~\ref{thm:brillouin}(2) is $\widetilde{Q}_L := L^{(d-2)/2}Q_L$. This motivates the dimensionally consistent rescaled flat block-spin precision
+\begin{equation}\label{eq:rescaled-H}
+\Htilde_{L,\alpha} \;:=\; L^2 K_0 + \alpha\, L^{d-2} Q_L^* Q_L \;=\; L^2 K_0 + \alpha\, \widetilde{Q}_L^*\widetilde{Q}_L \qquad (\alpha > 0).
+\end{equation}
+Remarkably, $\Htilde_{L,\alpha}$ is uniformly coercive on the \emph{entire} $1$-cochain space with a closed-form lower bound completely independent of spacetime dimension $d$, block side $L$, coarse side $N'$, and internal dimension $m$.
+
+\begin{lemma}[Exact rank-one two-state sum-of-squares bound]\label{lem:two-state}
+Let $D=\mathrm{diag}(d_0,d_1,\dots,d_{n-1})$ satisfy $0\le d_0$ and $d_r\ge d_{\mathrm{hi}}>0$ for all $r\ge 1$. Let $v=(v_0,v_\perp)\in\C\times\C^{n-1}$ with $c_0:=\abs{v_0}^2>0$, $c_\perp:=\norm{v_\perp}_2^2\ge 0$, and $c_0+c_\perp\le 1$. Then for every $\alpha>0$,
+\begin{equation}\label{eq:two-state-bound}
+\lambda_{\min}\!\left(D + \alpha\, v v^*\right)
+\;\ge\; \lambda_* \;:=\; \frac{\alpha c_0 d_{\mathrm{hi}}}{d_{\mathrm{hi}} + \alpha(c_0+c_\perp)}
+\;\ge\; \frac{\alpha c_0 d_{\mathrm{hi}}}{d_{\mathrm{hi}} + \alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any vector $x=(x_0,x_\perp)\in\C\times\C^{n-1}$, set $a:=\abs{x_0}\ge 0$, $b:=\norm{x_\perp}_2\ge 0$, $u:=\sqrt{c_0}>0$, and $w:=\sqrt{c_\perp}\ge 0$. By the reverse triangle inequality and Cauchy--Schwarz, $\abs{v_0 x_0 + \inner{v_\perp}{x_\perp}}\ge\abs{u a - w b}$, so
+\[
+\inner{x}{(D+\alpha vv^*)x} \;\ge\; d_0 a^2 + d_{\mathrm{hi}} b^2 + \alpha(u a - w b)^2.
+\]
+Set $A:=\alpha c_0 - \lambda_*$, $B:=d_{\mathrm{hi}}+\alpha c_\perp - \lambda_*$, and $K:=\alpha u w$. Since $d_{\mathrm{hi}}+\alpha(c_0+c_\perp)>0$, direct algebra yields
+\[
+A = \frac{\alpha^2 c_0(c_0+c_\perp)}{d_{\mathrm{hi}}+\alpha(c_0+c_\perp)} > 0,
+\qquad
+AB - K^2 = \alpha c_0 d_{\mathrm{hi}} - \lambda_*\bigl(d_{\mathrm{hi}}+\alpha(c_0+c_\perp)\bigr) + \lambda_*^2 = \lambda_*^2.
+\]
+Multiplying by $A>0$ completes the square identically:
+\[
+A\Bigl(d_{\mathrm{hi}}b^2 + \alpha(ua-wb)^2 - \lambda_*(a^2+b^2)\Bigr)
+= A\bigl(A a^2 - 2Kab + B b^2\bigr)
+= (Aa - Kb)^2 + \lambda_*^2 b^2 \;\ge\; 0.
+\]
+Dividing by $A>0$ and adding $d_0 a^2\ge 0$ gives $\inner{x}{(D+\alpha vv^*)x}\ge\lambda_*(a^2+b^2)=\lambda_*\norm{x}_2^2$. Finally, $c_0+c_\perp\le 1$ gives $d_{\mathrm{hi}}+\alpha(c_0+c_\perp)\le d_{\mathrm{hi}}+\alpha$, yielding the right-hand inequality in~\eqref{eq:two-state-bound}.
+\end{proof}
+
+\begin{theorem}[Dimension-, volume-, and block-uniform coercivity of $\Htilde_{L,\alpha}$]\label{thm:rescaled-coercivity}
+For every $d\ge 2$, $L\ge 2$, $N'\ge 1$, $m\ge 1$, and $\alpha>0$, the rescaled flat block-spin operator~\eqref{eq:rescaled-H} satisfies on the full $1$-cochain space $\Omega^1(\Lambda_{L,N'};E)$:
+\begin{equation}\label{eq:uniform-sandwich}
+c_*(\alpha) \;:=\; \min\!\left(\frac{24}{\pi^2},\;\frac{4\alpha}{8+\alpha}\right)
+\;\le\; \lambda_{\min}\!\left(\Htilde_{L,\alpha}\right)
+\;\le\; \min\!\left(\alpha,\; 4L^2\sin^2\!\left(\frac{\pi}{L}\right)\right).
+\end{equation}
+Whenever $N'\ge 2$ is even, the upper bound sharpens to $\min\bigl(\alpha,\,4L^2\sin^2(\frac{\pi}{2L})\bigr)\le\min(\alpha,\pi^2)$.
+\end{theorem}
+
+\begin{proof}
+The upper bounds follow immediately by evaluating $\Htilde_{L,\alpha}$ on the constant mode (eigenvalue $\alpha$) and on $A_L^{\R}$ or $B_{L,N'}$ from Theorem~\ref{thm:nogo}.
+
+For the lower bound, by Theorem~\ref{thm:brillouin}(1), it suffices to bound $\lambda_{\min}\bigl(\Htilde_{L,\alpha}|_{\mu,q}\bigr)$ on every Brillouin fiber $(\mu,q)$, where
+\[
+\left.\Htilde_{L,\alpha}\right|_{\mu,q} = L^2 D_q + \alpha\, \tilde{u}_{\mu,q}\tilde{u}_{\mu,q}^*,
+\qquad \tilde{u}_{\mu,q} := L^{-1} u_{\mu,q}.
+\]
+Choose the centered coarse momentum representative $\tilde{q}_\nu\in(-N'/2,N'/2]$ with $\tilde{q}_\nu\equiv q_\nu\pmod{N'}$, set $\theta_\nu := \pi\abs{\tilde{q}_\nu}/N'\in[0,\pi/2]$, and define $S := \sum_{\nu=0}^{d-1}\theta_\nu^2$.
+
+\emph{Step 1 (Diagonal lower bounds).} At $r=0$, since $L\ge 2$ gives $\theta_\nu/L\in[0,\pi/4]$ and $\sin t \ge \frac{2\sqrt{2}}{\pi}t$ on $[0,\pi/4]$,
+\begin{equation}\label{eq:d0-lb}
+d_0 \;:=\; L^2\mu_L(\tilde{q}) \;=\; 4L^2\sum_{\nu=0}^{d-1}\sin^2\!\left(\frac{\theta_\nu}{L}\right) \;\ge\; \frac{32}{\pi^2}\sum_{\nu=0}^{d-1}\theta_\nu^2 \;=\; \frac{32}{\pi^2}\,S.
+\end{equation}
+For any nonzero alias $r\in(\Z/L\Z)^d\setminus\{0\}$, choose a coordinate $\nu$ with $r_\nu\in\{1,\dots,L-1\}$. Then $\tilde{q}_\nu + N'r_\nu \in [N'/2,\; LN'-N'/2]$, so $\frac{\pi}{2L}\le\frac{\pi(\tilde{q}_\nu+N'r_\nu)}{LN'}\le\pi-\frac{\pi}{2L}$ and hence
+\begin{equation}\label{eq:dhi-lb}
+d_r \;:=\; L^2\mu_L(\tilde{q}+N'r) \;\ge\; 4L^2\sin^2\!\left(\frac{\pi}{2L}\right) \;\ge\; 4L^2\left(\frac{2\sqrt{2}}{\pi}\cdot\frac{\pi}{2L}\right)^2 \;=\; 8 \qquad (r\neq 0).
+\end{equation}
+
+\emph{Step 2 (Case split at $S_*=\frac{3}{4}$).}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Case 1 ($S\ge \frac{3}{4}$):} Since $\alpha\,\tilde{u}_{\mu,q}\tilde{u}_{\mu,q}^*\succeq 0$ and $d_r\ge 8 > \frac{24}{\pi^2}$ for $r\neq 0$,~\eqref{eq:d0-lb} directly yields
+\[
+\lambda_{\min}\!\left(\Htilde_{L,\alpha}|_{\mu,q}\right) \;\ge\; \min\!\left(d_0,\, 8\right) \;\ge\; \min\!\left(\frac{32}{\pi^2}\cdot\frac{3}{4},\,8\right) \;=\; \frac{24}{\pi^2} \;\ge\; c_*(\alpha).
+\]
+\item \emph{Case 2 ($S < \frac{3}{4}$):} For every $\nu$, $\theta_\nu^2\le S<\frac{3}{4}$, so $\frac{2}{3}\theta_\nu^2 < \frac{1}{2}<1$. Using $\sin(\theta_\nu/L)\le \theta_\nu/L$ and $\sin\theta_\nu\ge\theta_\nu(1-\theta_\nu^2/6)$ on $[0,\pi/2]$ gives $\abs{\gamma_L(\tilde{q}_\nu)} = \frac{\sin\theta_\nu}{L\sin(\theta_\nu/L)} \ge 1-\frac{\theta_\nu^2}{6}\in(0,1]$. By Bernoulli's inequality $(1-a)^k\ge 1-ka$ and $\prod_k(1-a_k)\ge 1-\sum_k a_k$ for $a_k\in[0,1]$,
+\[
+c_0 := \abs{\tilde{u}_{\mu,q}(0)}^2 = \abs{\gamma_L(\tilde{q}_\mu)}^4\prod_{\nu\neq\mu}\abs{\gamma_L(\tilde{q}_\nu)}^2
+\ge \left(1-\frac{2\theta_\mu^2}{3}\right)\prod_{\nu\neq\mu}\left(1-\frac{\theta_\nu^2}{3}\right)
+\ge 1 - \frac{2}{3}S \;>\; \frac{1}{2}.
+\]
+By Theorem~\ref{thm:brillouin}(2), $c_0+c_\perp = L^{-2}\norm{u_{\mu,q}}_2^2\le 1$. Applying Lemma~\ref{lem:two-state} with $c_0\ge\frac{1}{2}$ and $d_{\mathrm{hi}}:=8$ (monotone increasing in both $c_0$ and $d_{\mathrm{hi}}$) yields
+\[
+\lambda_{\min}\!\left(\Htilde_{L,\alpha}|_{\mu,q}\right) \;\ge\; \frac{\alpha c_0 d_{\mathrm{hi}}}{d_{\mathrm{hi}}+\alpha} \;\ge\; \frac{\alpha\cdot\frac{1}{2}\cdot 8}{8+\alpha} \;=\; \frac{4\alpha}{8+\alpha} \;\ge\; c_*(\alpha). \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Exact two-sided $\Theta(L^{-2})$ law for the unrescaled $d=4$ critical form]\label{cor:d4-two-sided}
+In dimension $d=4$, the unrescaled critical form $H_{L,L}=K_0+L^2 Q_L^*Q_L$ equals $L^{-2}\Htilde_{L,L^2}$. Consequently, for every $L\ge 2$, every coarse side $N'\ge 1$, and every $m\ge 1$,
+\begin{equation}\label{eq:d4-two-sided}
+\frac{4}{3L^2} \;\le\; \frac{1}{L^2}\min\!\left(\frac{24}{\pi^2},\;\frac{4L^2}{8+L^2}\right)
+\;\le\; \lambda_{\min}\!\left(K_0 + L^2 Q_L^*Q_L\right)
+\;\le\; 4\sin^2\!\left(\frac{\pi}{L}\right) \;\le\; \frac{4\pi^2}{L^2}
+\end{equation}
+(with upper bound $4\sin^2(\frac{\pi}{2L})\le\pi^2/L^2$ whenever $N'$ is even). In particular, the optimal full-space Poincar{\'e} constant scales precisely as $C_P^{\mathrm{opt}}(L,N')=\Theta(L^2)$ uniformly in $N'\ge 1$.
+\end{corollary}
+
+\begin{proof}
+Setting $d=4$ and $\alpha=L^2$ in~\eqref{eq:rescaled-H} gives $L^{-2}\Htilde_{L,L^2}=K_0+L^2 Q_L^*Q_L$. Dividing~\eqref{eq:uniform-sandwich} by $L^2$ yields the middle inequalities; for $L\ge 2$, $L^2\ge 4\implies \frac{4L^2}{8+L^2}\ge\frac{4}{3}$ and $\pi^2<12\implies\frac{24}{\pi^2}>2>\frac{4}{3}$.
+\end{proof}
+
+\begin{corollary}[Uniform Combes--Thomas exponential decay of the rescaled propagator]\label{cor:combes-thomas}
+Fix $\alpha>0$ and let $c_*(\alpha)=\min(24/\pi^2,\,4\alpha/(8+\alpha))$. For any $\gamma\in(0,1]$ satisfying
+\begin{equation}\label{eq:ct-condition}
+\delta(\gamma,\alpha) \;:=\; \frac{6}{5}\gamma^2 + \alpha\bigl(e^{4\gamma}-1\bigr) \;\le\; \frac{1}{2}\,c_*(\alpha),
+\end{equation}
+and for EVERY $d\ge 2$, $L\ge 2$, $N'\ge 1$, $m\ge 1$, and any two coarse blocks $B_{y_1},B_{y_2}\subset\Lambda_{L,N'}$, the rescaled propagator satisfies the $(d,L,N',m)$-uniform exponential decay bound
+\begin{equation}\label{eq:ct-decay}
+\norm{\mathbf{1}_{B_{y_2}}\,\Htilde_{L,\alpha}^{-1}\,\mathbf{1}_{B_{y_1}}}_{\op}
+\;\le\; \frac{2}{c_*(\alpha)}\exp\!\Bigl(-\gamma\,\max\bigl(0,\,d_{\Z/N'\Z}(y_{1,0},y_{2,0})-1\bigr)\Bigr),
+\end{equation}
+and analogously along every coordinate axis $\nu\in\{0,\dots,d-1\}$.
+\end{corollary}
+
+\begin{proof}
+Define the coarse-unit distance to the $0$-coordinate slice of $B_{y_1}$:
+\[
+\rho(x) \;:=\; \frac{1}{L}\min_{w\in\{Ly_{1,0},\dots,Ly_{1,0}+L-1\}} d_{\Z/(LN')\Z}(x_0,w).
+\]
+Then $\rho(x)=0$ for all $x\in B_{y_1}$, $\rho(x)\ge\max(0,\,d_{\Z/N'\Z}(y_{1,0},y_{2,0})-1)$ for all $x\in B_{y_2}$, and $\abs{\rho(x+e_\nu)-\rho(x)}\le \delta_{\nu 0}/L$ everywhere on $\Lambda_{L,N'}$. Let $W_\gamma$ be multiplication by $e^{\gamma\rho(x)}$ on $\Omega^1(\Lambda_{L,N'};E)$ and $M_\gamma$ be multiplication by $e^{\gamma\rho(Ly)}$ on $\Omega^1(\Lambda'_{N'};E)$.
+
+For any real $\psi\in\Omega^1(\Lambda_{L,N'};E)$, Theorem~\ref{thm:weitzenbock} decouples $K_0=-\Delta_{\mathrm{lat}}$ into edges. Only direction-$0$ edges change $\rho$, with $\Delta\rho_x:=\rho(x+e_0)-\rho(x)$ satisfying $\abs{\Delta\rho_x}\le 1/L$. For each direction-$0$ edge, setting $c_x:=\cosh(\gamma\Delta\rho_x)\in[1,\cosh(\gamma/L)]$:
+\begin{align*}
+\norm{\psi_x}_E^2 + \norm{\psi_{x+e_0}}_E^2 - 2c_x\inner{\psi_x}{\psi_{x+e_0}}_E
+&= \norm{\psi_{x+e_0}-\psi_x}_E^2 - 2(c_x-1)\inner{\psi_x}{\psi_{x+e_0}}_E\\
+&\ge \norm{\psi_{x+e_0}-\psi_x}_E^2 - (c_x-1)\bigl(\norm{\psi_x}_E^2+\norm{\psi_{x+e_0}}_E^2\bigr).
+\end{align*}
+Summing over all sites (each site meets two direction-$0$ edges) and noting that for $0\le\gamma\le 1$ and $L\ge 2$ we have $u=\gamma/L\le\frac{1}{2}$ and $2L^2(\cosh(\gamma/L)-1)\le 2\gamma^2\cdot 4(\cosh(\frac{1}{2})-1) < \frac{6}{5}\gamma^2$, we obtain
+\[
+\inner{\psi}{W_\gamma(L^2 K_0)W_\gamma^{-1}\psi} \;\ge\; \inner{\psi}{L^2 K_0\psi} - \frac{6}{5}\gamma^2\norm{\psi}^2.
+\]
+For the block term, set $A_\gamma := M_\gamma \widetilde{Q}_L W_\gamma^{-1}$ and $B_\gamma := W_\gamma \widetilde{Q}_L^* M_\gamma^{-1}$, so $W_\gamma \widetilde{Q}_L^*\widetilde{Q}_L W_\gamma^{-1} - \widetilde{Q}_L^*\widetilde{Q}_L = (B_\gamma-\widetilde{Q}_L^*)A_\gamma + \widetilde{Q}_L^*(A_\gamma-\widetilde{Q}_L)$. Every nonzero matrix entry of $\widetilde{Q}_L$ couples a coarse site $y$ only to fine sites $x'=Ly+r+ke_\mu$ with $0\le x'_0-Ly_0\le 2L-2$, so $\abs{\rho(x')-\rho(Ly)}<2$. Because $\widetilde{Q}_L$ has nonnegative entries and $\norm{\widetilde{Q}_L}_{\op}=1$ (Theorem~\ref{thm:brillouin}(2)), entrywise domination yields $\norm{A_\gamma}_{\op}\le e^{2\gamma}$ and $\norm{A_\gamma-\widetilde{Q}_L}_{\op},\norm{B_\gamma-\widetilde{Q}_L^*}_{\op}\le e^{2\gamma}-1$, hence
+\[
+\norm{W_\gamma(\alpha\widetilde{Q}_L^*\widetilde{Q}_L)W_\gamma^{-1} - \alpha\widetilde{Q}_L^*\widetilde{Q}_L}_{\op}
+\;\le\; \alpha\bigl[(e^{2\gamma}-1)e^{2\gamma} + (e^{2\gamma}-1)\bigr] \;=\; \alpha(e^{4\gamma}-1).
+\]
+Combining both bounds with Theorem~\ref{thm:rescaled-coercivity} and~\eqref{eq:ct-condition} gives for every real $\psi$:
+\[
+\inner{\psi}{W_\gamma \Htilde_{L,\alpha} W_\gamma^{-1}\psi} \;\ge\; \bigl(c_*(\alpha)-\delta(\gamma,\alpha)\bigr)\norm{\psi}^2 \;\ge\; \frac{c_*(\alpha)}{2}\norm{\psi}^2.
+\]
+By Cauchy--Schwarz, $\norm{(W_\gamma\Htilde_{L,\alpha}W_\gamma^{-1})^{-1}}_{\op} = \norm{W_\gamma\Htilde_{L,\alpha}^{-1}W_\gamma^{-1}}_{\op} \le 2/c_*(\alpha)$. Multiplying on the left by $\mathbf{1}_{B_{y_2}}W_\gamma^{-1}$ (norm $\le e^{-\gamma\max(0,d_{\Z/N'\Z}(y_{1,0},y_{2,0})-1)}$) and on the right by $W_\gamma\mathbf{1}_{B_{y_1}}=\mathbf{1}_{B_{y_1}}$ yields~\eqref{eq:ct-decay}.
+\end{proof}
+
+\section{Exact Benchmarks, Visualizations, and Relation to Prior Work}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_spectral_dichotomy_and_scaling.pdf}
+\caption{\textbf{The rescaling dichotomy.} (a)~Unrescaled $d=4$ critical form $H_{L,L}=K_0+L^2 Q_L^*Q_L$: exact $N'=1$ mode $4\sin^2(\pi/L)$, odd-$N'=3$ Brillouin minimum, $4\times$ softer even-$N'$ staggered mode $4\sin^2(\frac{\pi}{2L})$, square-wave precursor $8/L$, and Corollary~\ref{cor:d4-two-sided}'s uniform lower bound, locking $\lambda_{\min}(H_{L,L})=\Theta(L^{-2})$. (b)~Rescaled operator $\Htilde_{L,\alpha}=L^2 K_0+\alpha L^{d-2}Q_L^*Q_L$ across $(d,L,N')$ sandwiched between the dimension-free lower bound $c_*(\alpha)$ of Theorem~\ref{thm:rescaled-coercivity} and the exact upper ceilings.}
+\label{fig:dichotomy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_brillouin_profile_and_combes_thomas.pdf}
+\caption{\textbf{Transverse kernel modes and uniform block localization.} (a)~Spatial profiles across two adjacent blocks ($L=8$, $N'=2$) of the v1 block-periodic Fourier mode $\zeta_L^{x_j}$ vs.\ the v2 staggered-block anti-periodic cosine mode $\cos(\frac{\pi(2x_j+1)}{2L})$, which cancels identically in each block with $4\times$ lower Dirichlet energy. (b)~Exact block-to-block propagator norm $\norm{\mathbf{1}_{B_0}\Htilde_{L,1}^{-1}\mathbf{1}_{B_y}}_{\op}$ on a $1$D transverse slice ($N'=12$, $\alpha=1$) across $L\in\{2,3,4,6\}$, collapsing onto a single $L$-independent exponential decay curve strictly beneath Corollary~\ref{cor:combes-thomas}'s proved bound $\frac{9}{2}e^{-(y-1)_+/25}$.}
+\label{fig:profiles-ct}
+\end{figure}
+
+Table~\ref{tab:exact-benchmarks} summarizes exact zero-float symbolic matrix audits on finite tori, confirming Theorem~\ref{thm:weitzenbock}, Theorem~\ref{thm:intertwining}, Theorem~\ref{thm:nogo}, and exact saturation of $\lambda_{\min}(L^2 K_0|_{\ker Q_L})$ by $4L^2\sin^2(\pi/L)$ at $N'=1$ and $4L^2\sin^2(\frac{\pi}{2L})$ at even $N'$. Table~\ref{tab:rescaled-ct} tabulates exact rational values of the uniform coercivity bound $c_*(\alpha)$ and explicit Combes--Thomas decay rates $\gamma(\alpha)$ certified by our zero-float suite.
+
+\begin{table}[t]
+\centering
+\caption{Zero-float exact rational matrix verification across finite periodic tori ($m=1$).}
+\label{tab:exact-benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(d,L,N')$ & $\norm{K_0+\Delta_{\mathrm{lat}}}$ & $\mathrm{rank}(Q_L)$ & $\dim\ker Q_L$ & $\dim(\ker D_1\cap\ker Q_L)$ & $\lambda_{\min}(L^2 K_0|_{\ker Q_L})$ & Exact formula \\
+\midrule
+$(2,2,1)$ & $0$ & $2$ & $6$  & $3$  & $16$ & $4L^2\sin^2(\pi/L)=16$ \\
+$(2,3,1)$ & $0$ & $2$ & $16$ & $8$  & $27$ & $4L^2\sin^2(\pi/L)=27$ \\
+$(2,2,2)$ & $0$ & $8$ & $24$ & $12$ & $8$  & $4L^2\sin^2(\pi/2L)=8$ \\
+$(2,3,2)$ & $0$ & $8$ & $64$ & $32$ & $9$  & $4L^2\sin^2(\pi/2L)=9$ \\
+$(3,2,1)$ & $0$ & $3$ & $21$ & $7$  & $16$ & $4L^2\sin^2(\pi/L)=16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Dimension-, volume-, and block-uniform coercivity $c_*(\alpha)$ (Theorem~\ref{thm:rescaled-coercivity}) and certified Combes--Thomas decay parameters $\gamma(\alpha)$ satisfying $\delta(\gamma,\alpha)<\frac{1}{2}c_*(\alpha)$ (Corollary~\ref{cor:combes-thomas}) for all $d\ge 2,L\ge 2,N'\ge 1,m\ge 1$.}
+\label{tab:rescaled-ct}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\alpha$ & $c_*(\alpha)$ (exact) & $c_*(\alpha)$ (dec.) & Certified $\gamma$ & $\delta(\gamma,\alpha)$ & Prefactor $2/c_*(\alpha)$ \\
+\midrule
+$1/2$ & $4/17$        & $0.235294$ & $1/25$ & $0.088675 < 0.117647$ & $8.500$ \\
+$1$   & $4/9$         & $0.444444$ & $1/25$ & $0.175431 < 0.222222$ & $4.500$ \\
+$2$   & $4/5$         & $0.800000$ & $1/25$ & $0.348942 < 0.400000$ & $2.500$ \\
+$4$   & $4/3$         & $1.333333$ & $1/30$ & $0.571857 < 0.666667$ & $1.500$ \\
+$10$  & $20/9$        & $2.222222$ & $1/40$ & $1.052460 < 1.111111$ & $0.900$ \\
+$16$  & $24/\pi^2$    & $2.431708$ & ---    & saturates $24/\pi^2$  & $0.822$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Relation to Ba{\l}aban and Dimock.}
+Ba{\l}aban's propagator papers~\cite{Balaban1984I,Balaban1984II} and Dimock's covariant axial-gauge exposition~\cite{Dimock2015} work in coarse-unit rescaled coordinates (fine lattice spacing $\eta=L^{-1}$) with explicit gauge fixing. Theorems~\ref{thm:intertwining}, \ref{thm:nogo}, and~\ref{thm:rescaled-coercivity} explain \emph{both} halves of that architecture in closed form: without gauge fixing, $D_0(\ker\Qbar_L)$ creates a massive exact zero kernel; with Landau gauge fixing but without the coarse-unit kinetic factor $L^2$, transverse kernel modes pin $\lambda_{\min}$ at $\Theta(L^{-2})$ for every scalar rescaling of $Q_L$; and once both Landau gauge fixing and coarse-unit kinetic scaling are present, uniform coercivity and Combes--Thomas decay hold unconditionally on the full flat $1$-cochain space.
+
+\section{Formal Verification, Reproducibility, and Scope Boundary}
+
+All code, Lean~4 proofs, exact verification tests, data, and manuscript sources are archived in the public MIT repository \url{https://github.com/lluiseriksson/lattice-gauge-block-coercivity-v2} (release \texttt{v1.0.0}) with green GitHub Actions CI.
+
+\begin{table}[t]
+\centering
+\caption{Formalization and verification boundary map (36 Lean~4.36.0 theorems + 7 zero-float SymPy suites).}
+\label{tab:formal-map}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.8cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+\toprule
+Result in Manuscript & Standalone Lean 4.36.0 Declarations & Zero-Float SymPy Suite \\
+\midrule
+Thm.~\ref{thm:weitzenbock} (Weitzenb{\"o}ck \& plaquette factor) & {\scriptsize\ttfamily weitzenbock\_2d\_cross\_cancel}, {\scriptsize\ttfamily weitzenbock\_2d\_exact}, {\scriptsize\ttfamily ordered\_vs\_unordered\_plaquette\_factor} & Suite~1: exact integer $K_0+\Delta_{\mathrm{lat}}=0$ on 4 tori \\
+Thm.~\ref{thm:intertwining} (Intertwining \& kernels) & {\scriptsize\ttfamily finSum\_telescope}, {\scriptsize\ttfamily intertwining\_QL\_D0\_1d}, {\scriptsize\ttfamily ker\_D1\_inter\_ker\_QL\_dim\_pos} & Suite~2: exact $\Q$-matrix intertwining \& \texttt{DomainMatrix} ranks \\
+Thm.~\ref{thm:brillouin} (Brillouin fiber \& Parseval) & {\scriptsize\ttfamily ker\_QL\_dim\_formula}, {\scriptsize\ttfamily critical\_rescaling\_d4\_constant\_mode}, {\scriptsize\ttfamily transverse\_q0\_mode\_count\_pos} & Suite~4: exact complex fiber equality \& 1D Parseval $=1$ \\
+Thm.~\ref{thm:nogo} (No-go \& $4\times$ staggered mode) & {\scriptsize\ttfamily geom\_sum\_root\_of\_unity\_zero}, {\scriptsize\ttfamily finSum\_odd\_reflection\_zero}, {\scriptsize\ttfamily unrescaled\_all\_scales\_nogo}, {\scriptsize\ttfamily double\_angle\_factor\_four\_ineq} & Suites~3 \& 5: exact $\Q(\zeta_L)$ modes \& Lagrange PSD eigenvalues \\
+Thm.~\ref{thm:rescaled-coercivity} \& Cor.~\ref{cor:d4-two-sided} (Uniform coercivity) & {\scriptsize\ttfamily rank1\_two\_state\_discriminant\_identity}, {\scriptsize\ttfamily rank1\_two\_state\_quadratic\_lower\_bound}, {\scriptsize\ttfamily bernoulli\_product\_lower\_bound}, {\scriptsize\ttfamily rescaled\_uniform\_coercivity\_dichotomy}, {\scriptsize\ttfamily unrescaled\_d4\_critical\_lower\_bound} & Suite~6: exact symbolic SOS identity, $c_*(\alpha)$ \& $d=4$ tables \\
+Cor.~\ref{cor:combes-thomas} (Combes--Thomas decay) & {\scriptsize\ttfamily combes\_thomas\_laplacian\_edge\_bound}, {\scriptsize\ttfamily combes\_thomas\_block\_perturbation\_id}, {\scriptsize\ttfamily combes\_thomas\_half\_gap\_margin} & Suite~7: exact edge/block identities \& certified $\gamma(\alpha)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lean~4.36.0 standalone audit.}
+The file \texttt{lean/LatticeGaugeBlockCoercivity.lean} has zero external dependencies (Init-only, zero Mathlib), compiles under Lean~4.36.0~\cite{deMouraUllrich2021} with \texttt{-DwarningAsError=true}, contains 0 \texttt{sorry}, 0 warnings, and 0 \texttt{native\_decide}. Running \texttt{lean/AuditAxioms.lean} confirms that all 36 audited declarations depend strictly on standard kernel axioms within \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\paragraph{Formalization boundary.}
+Because \texttt{LatticeGaugeBlockCoercivity.lean} is zero-Mathlib, all algebraic identities, periodic finite-sum manipulations, Weitzenb{\"o}ck cross-term cancellations, odd-reflection and root-of-unity cancellations, rank-one two-state sum-of-squares coercivity, Bernoulli products, and Combes--Thomas quadratic-form inequalities are machine-checked over an arbitrary parameterized \texttt{OrderedField} (avoiding custom axioms). Classical trigonometric inequalities ($\sin t\ge \frac{2\sqrt{2}}{\pi}t$ on $[0,\pi/4]$, $\sin\theta\ge\theta(1-\theta^2/6)$, $\cosh(\frac{1}{2})-1<\frac{3}{20}$) and complex exponential Fourier diagonalization are proved analytically in Sections~4--5 and cross-checked symbolically in our AST-audited zero-float SymPy suite (\texttt{src/ast\_zero\_float\_audit.py}, \texttt{src/exact\_verify.py}, 8/8 \texttt{pytest -W error}). Figures~\ref{fig:dichotomy}--\ref{fig:profiles-ct} are produced by a separate visualization script (\texttt{src/generate\_figures.py}) purely as numerical corroboration.
+
+\paragraph{Scope boundary.}
+Every theorem in this paper concerns finite-dimensional flat (trivial-background, linearized/Abelian) periodic lattice operators. Nothing proved here establishes positive coercivity for an interacting non-Abelian Wilson Hessian in a non-trivial background field, large-field stability, an infinite-volume Gibbs measure, a continuum limit, Osterwalder--Schrader reconstruction, or a Yang--Mills mass gap.
+
+\appendix
+\section{The Square-Wave Precursor}
+For even block side $L=2M$ ($M\ge 1$), the real profile $\psi(x_j)=+1$ on $x_j\bmod L < M$ and $-1$ on $x_j\bmod L\ge M$ has zero block mean in every block $B_y$, hence defines a transverse divergence-free field in $\ker Q_L\cap\ker\delta$ requiring only $m\ge 1$. Its two jump discontinuities per block contribute $2\cdot(1-(-1))^2=8$ per block in $1$D Dirichlet energy against block norm $L=2M$, giving exact Rayleigh quotient $8/L=4/M$ (machine-checked in \texttt{square\_wave\_quotient\_exact}). Both the block-periodic Fourier mode ($\lambda_L=4\sin^2(\pi/L)=O(L^{-2})$) and the staggered-block Neumann cosine mode ($\lambda_L^{\mathrm{half}}=4\sin^2(\frac{\pi}{2L})=O(L^{-2})$) improve the obstruction from linear $O(L^{-1})$ to the exact sharp quadratic rate $\Theta(L^{-2})$ for all $L\ge 2$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
